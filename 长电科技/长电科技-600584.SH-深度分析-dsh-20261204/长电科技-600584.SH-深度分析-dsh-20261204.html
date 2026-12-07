@@ -47,9 +47,7 @@ body{
 .brand{display:flex;align-items:baseline;gap:10px;min-width:0;text-decoration:none;color:inherit}
 .brand b{font:600 15px/1 var(--sans);letter-spacing:.01em;white-space:nowrap}
 .brand span{font-size:12.5px;color:var(--muted);white-space:nowrap}
-.brand .pill{font-size:11.5px;font-weight:600;color:var(--down);background:var(--down-wash);border-radius:999px;padding:3px 9px;white-space:nowrap}
-.brand .pill-up{color:var(--up);background:var(--up-wash)}
-.brand .pill-mid{color:var(--amber);background:var(--amber-wash)}
+.brand .pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .topbar .sp{flex:1}
 .tbtn{appearance:none;border:1px solid var(--line-2);background:var(--paper);color:var(--soft);border-radius:9px;height:32px;padding:0 11px;font:500 12.5px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,color .15s,background .15s}
 .tbtn:hover{border-color:var(--accent);color:var(--accent)}
@@ -87,13 +85,13 @@ article{min-width:0;max-width:1000px}
 .hero-title h1 .code{display:inline-block;margin-left:14px;font:500 .4em/1 var(--sans);letter-spacing:.04em;color:var(--muted);vertical-align:middle;padding:5px 9px;border:1px solid var(--line-2);border-radius:7px}
 .hero-sub{margin:12px 0 0;font-size:15.5px;line-height:1.8;color:var(--soft);max-width:none}
 .rating{--rating-note:#5b6777;justify-self:start;max-width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-wrap:anywhere;gap:2px;padding:14px 20px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
-.rating-up{color:#166534;background:#ecfdf3}
-.rating-mid{color:#854d0e;background:#fff8d6}
-.rating-down{color:#b91c1c;background:#fef2f2}
+.rating-up,.brand .pill-up{color:#166534;background:#ecfdf3}
+.rating-mid,.brand .pill-mid{color:#854d0e;background:#fff8d6}
+.rating-down,.brand .pill-down{color:#b91c1c;background:#fef2f2}
 [data-theme="dark"] .rating{--rating-note:#a8b4c5}
-[data-theme="dark"] .rating-up{color:#86efac;background:#102b20}
-[data-theme="dark"] .rating-mid{color:#fde047;background:#302810}
-[data-theme="dark"] .rating-down{color:#fca5a5;background:#321b20}
+[data-theme="dark"] :is(.rating-up,.brand .pill-up){color:#86efac;background:#102b20}
+[data-theme="dark"] :is(.rating-mid,.brand .pill-mid){color:#fde047;background:#302810}
+[data-theme="dark"] :is(.rating-down,.brand .pill-down){color:#fca5a5;background:#321b20}
 .rating-k{font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--rating-note)}
 .rating-v{font:700 2.1rem/1.15 var(--serif);letter-spacing:.06em}
 .rating-s{font-size:12px;color:var(--rating-note)}
