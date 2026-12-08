@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>拓维信息（002261.SZ）深度分析 · 暂缓买入 · 2026-12-08</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f6f9; --paper:#ffffff; --panel:#ffffff; --sunk:#f7f9fc;
+  --ink:#111827; --ink-2:#1f2937; --soft:#3b4656; --muted:#6b7787; --faint:#95a1b2;
+  --line:#e4e8ef; --line-2:#d3d9e3;
+  --accent:#1d4ed8; --accent-2:#2563eb; --accent-wash:#eef3ff; --accent-line:#c7d6fb;
+  --up:#d92d3a; --up-wash:#fdeeee; --down:#0b8a5f; --down-wash:#e9f7f1;
+  --amber:#a9680d; --amber-wash:#fdf5e7;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.10);
+  --shadow-lg:0 2px 4px rgba(16,24,40,.05),0 18px 40px -18px rgba(16,24,40,.18);
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --nav-h:54px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a0e15; --paper:#111722; --panel:#131a26; --sunk:#0e141e;
+  --ink:#eef2f8; --ink-2:#e2e8f1; --soft:#b6c2d2; --muted:#8b99ad; --faint:#6c7a8e;
+  --line:#222b39; --line-2:#2f3a4b;
+  --accent:#7aa8ff; --accent-2:#9cc0ff; --accent-wash:#15213a; --accent-line:#2b3d63;
+  --up:#f2636b; --up-wash:#2a171b; --down:#35c596; --down-wash:#10251f;
+  --amber:#e8a94b; --amber-wash:#271f13;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 22px 48px -20px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 22px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.95 var(--sans);font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent-wash);color:var(--accent)}
+
+/* ---------- 顶部条 ---------- */
+.progress{position:fixed;inset:0 auto auto 0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s linear}
+.topbar{position:sticky;top:0;z-index:50;height:var(--nav-h);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1360px;margin:auto;height:100%;padding:0 28px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0;text-decoration:none;color:inherit}
+.brand b{font:600 15px/1 var(--sans);letter-spacing:.01em;white-space:nowrap}
+.brand span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.brand .pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.topbar .sp{flex:1}
+.tbtn{appearance:none;border:1px solid var(--line-2);background:var(--paper);color:var(--soft);border-radius:9px;height:32px;padding:0 11px;font:500 12.5px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,color .15s,background .15s}
+.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+.tbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toc-btn{display:none}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1380px;margin:auto;padding:30px 28px 96px;display:grid;grid-template-columns:244px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(var(--nav-h) + 24px);max-height:calc(100vh - var(--nav-h) - 48px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.toc-h{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;padding:0 0 10px 12px}
+.toc-h::before{content:"";width:14px;height:2px;background:var(--accent);border-radius:2px}
+.toc nav{display:flex;flex-direction:column;gap:1px;border-left:1px solid var(--line)}
+.toc a{position:relative;display:flex;gap:9px;align-items:baseline;padding:7px 10px 7px 13px;font-size:13.5px;line-height:1.45;color:var(--muted);text-decoration:none;border-radius:0 8px 8px 0;transition:color .15s,background .15s}
+.toc a .n{flex:none;min-width:22px;font-size:11px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.toc a:hover{color:var(--ink);background:var(--sunk)}
+.toc a.on{color:var(--accent);background:var(--accent-wash);font-weight:600}
+.toc a.on .n{color:var(--accent)}
+.toc a.on::before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:2px;background:var(--accent);border-radius:2px}
+.toc a.toc-l2{font-size:12.5px;padding:5px 10px 5px 30px;color:var(--faint)}
+.toc a.toc-l2 .n{min-width:24px;font-size:10.5px}
+.toc a.toc-l2.on{color:var(--accent)}
+article{min-width:0;max-width:1000px}
+
+/* ---------- 结论区 ---------- */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:34px clamp(20px,3.2vw,40px) 30px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--down),var(--accent) 55%,var(--amber))}
+.hero-up::before{background:linear-gradient(90deg,var(--up),var(--accent) 55%,var(--amber))}
+.hero-mid::before{background:linear-gradient(90deg,var(--amber),var(--accent) 55%,var(--down))}
+.hero-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.hero-eyebrow .dot{width:3px;height:3px;border-radius:50%;background:var(--line-2)}
+.tag{font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:6px}
+.tag-solid{background:var(--ink);color:var(--paper)}
+.hero-head{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.hero-title h1{margin:0;font:700 clamp(2.15rem,3.8vw,2.9rem)/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.hero-title h1 .code{display:inline-block;margin-left:14px;font:500 .4em/1 var(--sans);letter-spacing:.04em;color:var(--muted);vertical-align:middle;padding:5px 9px;border:1px solid var(--line-2);border-radius:7px}
+.hero-sub{margin:12px 0 0;font-size:15.5px;line-height:1.8;color:var(--soft);max-width:none}
+.rating{--rating-note:#5b6777;justify-self:start;max-width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-wrap:anywhere;gap:2px;padding:14px 20px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.rating-up,.brand .pill-up{color:#166534;background:#ecfdf3}
+.rating-mid,.brand .pill-mid{color:#854d0e;background:#fff8d6}
+.rating-down,.brand .pill-down{color:#b91c1c;background:#fef2f2}
+[data-theme="dark"] .rating{--rating-note:#a8b4c5}
+[data-theme="dark"] :is(.rating-up,.brand .pill-up){color:#86efac;background:#102b20}
+[data-theme="dark"] :is(.rating-mid,.brand .pill-mid){color:#fde047;background:#302810}
+[data-theme="dark"] :is(.rating-down,.brand .pill-down){color:#fca5a5;background:#321b20}
+.rating-k{font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--rating-note)}
+.rating-v{font:700 2.1rem/1.15 var(--serif);letter-spacing:.06em}
+.rating-s{font-size:12px;color:var(--rating-note)}
+
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0 6px}
+.kpi-i{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--sunk)}
+.kpi-i .k{font-size:12px;color:var(--muted)}
+.kpi-i .v{font:700 1.42rem/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.kpi-i .v i{font:500 .62em/1 var(--sans);font-style:normal;color:var(--muted);margin-left:3px}
+.kpi-i .s{font-size:11.5px;color:var(--faint)}
+.kpi-i .s.up{color:var(--up);font-weight:600}
+.kpi-i .s.down{color:var(--down);font-weight:600}
+.kpi-hl{background:var(--accent-wash);border-color:var(--accent-line)}
+.kpi-hl .v{color:var(--accent)}
+
+.hero-h2{display:flex;align-items:center;gap:12px;margin:36px 0 16px;font:700 1.4rem/1.4 var(--sans);color:var(--ink)}
+.sec-num{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 8px;border-radius:7px;background:var(--accent);color:#fff;font:700 12px/1 var(--sans);letter-spacing:.06em}
+[data-theme="dark"] .sec-num{color:#0b1220}
+
+.reasons{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reason{display:flex;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);transition:border-color .15s,box-shadow .15s}
+.reason:hover{border-color:var(--accent-line);box-shadow:var(--shadow)}
+.reason-n{flex:none;width:24px;height:24px;border-radius:7px;background:var(--accent-wash);color:var(--accent);font:700 12.5px/24px var(--sans);text-align:center}
+.reason-b{min-width:0;font-size:15px;line-height:1.95;color:var(--soft)}
+.reason-b strong{color:var(--ink);font-weight:650}
+
+.facts-wrap{margin-top:22px}
+.facts-t{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--faint);margin-bottom:8px}
+.facts{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:12px;margin:0}
+.facts>div{padding:13px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:12px}
+.facts dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+.facts dd{margin:0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.6}
+.facts .long{grid-column:span 1}
+.facts .long dd{font-weight:450;font-size:13.5px;line-height:1.7;color:var(--soft)}
+
+.callouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.callout{padding:16px 18px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sunk)}
+.callout-t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.callout-t .ico{font-size:10px}
+.callout p{margin:0;font-size:14.5px;line-height:1.95;color:var(--soft);max-width:none}
+.callout-bull{background:var(--up-wash);border-color:color-mix(in srgb,var(--up) 20%,transparent)}
+.callout-bull .callout-t{color:var(--up)}
+.callout-watch{background:var(--amber-wash);border-color:color-mix(in srgb,var(--amber) 22%,transparent)}
+.callout-watch .callout-t{color:var(--amber)}
+
+/* ---------- 章节 ---------- */
+.sec{margin-top:58px}
+.sec-head{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:2px;background:var(--accent);border-radius:2px}
+.sec-head h2{margin:0;font:700 clamp(1.7rem,2.7vw,2.1rem)/1.3 var(--serif);letter-spacing:-.005em;color:var(--ink)}
+h3{display:flex;align-items:baseline;gap:11px;margin:40px 0 14px;font:700 1.34rem/1.45 var(--sans);color:var(--ink)}
+.h3-num{flex:none;font:700 13px/1 var(--sans);color:var(--accent);background:var(--accent-wash);padding:5px 8px;border-radius:6px;letter-spacing:.03em;transform:translateY(-2px)}
+p{margin:0 0 16px;color:var(--soft);max-width:100%}
+p.lead{font-size:16px;color:var(--ink-2);line-height:2.05}
+section strong{color:var(--ink);font-weight:650}
+ul,ol{margin:0 0 16px;padding-left:1.3em}
+li{margin:8px 0;color:var(--soft);max-width:100%;line-height:1.95}
+li::marker{color:var(--faint)}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent-2)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.ref{font-size:.76em;font-weight:600;text-decoration:none;color:var(--accent);background:var(--accent-wash);padding:1px 5px;border-radius:4px;margin-left:2px;white-space:nowrap;vertical-align:1px}
+.ref:hover{background:var(--accent);color:#fff}
+[data-theme="dark"] .ref:hover{color:#0b1220}
+
+/* ---------- 表格 ---------- */
+.scroll{max-width:100%;overflow:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--shadow);scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:13.5px;table-layout:auto}
+thead th{position:sticky;top:0;z-index:1;background:var(--sunk);color:var(--muted);font-weight:650;font-size:12.5px;letter-spacing:.02em;padding:11px 16px;border-bottom:1px solid var(--line-2);text-align:center}
+thead th:first-child{text-align:center}
+td,th{padding:10px 16px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap;vertical-align:top}
+td.twrap,th.twrap{white-space:normal;overflow-wrap:anywhere;line-height:1.7}
+td.twrap{min-width:200px}
+th.twrap{min-width:110px}
+tbody th{text-align:center;font-weight:600;color:var(--ink);min-width:104px}
+td{color:var(--soft)}
+tbody tr:last-child>td,tbody tr:last-child>th{border-bottom:0}
+tbody tr:hover>td,tbody tr:hover>th{background:var(--accent-wash)}
+tr.total>th,tr.total>td{background:var(--sunk);font-weight:700;color:var(--ink);border-top:1px solid var(--line-2)}
+tr.total:hover>td,tr.total:hover>th{background:var(--accent-wash)}
+tr.self>th,tr.self>td{background:var(--accent-wash)}
+tr.self>th{color:var(--accent);font-weight:700;box-shadow:inset 2px 0 0 var(--accent)}
+tr.self:hover>td,tr.self:hover>th{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+
+/* ---------- 图表 ---------- */
+figure{margin:18px 0}
+.chart{padding:18px 18px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:var(--shadow)}
+.chart svg{width:100%;height:auto;display:block}
+.gridline{stroke:var(--line-2);stroke-width:.8}
+.chart text{fill:var(--muted);font:12.5px var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);color:var(--soft);font-size:12.5px}
+.legend button,.legend span{font:inherit;color:inherit;background:var(--sunk);border:1px solid var(--line);border-radius:999px;cursor:pointer;padding:4px 11px;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,opacity .15s}
+.legend span{cursor:default}
+.legend button:hover{border-color:var(--accent)}
+.legend button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle}
+.chart g[hidden]{display:none}
+
+/* ---------- 折叠数据 / 注释 ---------- */
+details.databox{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+details.databox>summary{list-style:none;cursor:pointer;padding:11px 16px;font-size:13.5px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:8px;background:var(--sunk)}
+details.databox>summary::-webkit-details-marker{display:none}
+details.databox>summary::before{content:"＋";font-size:12px;width:16px;height:16px;line-height:16px;text-align:center;border-radius:5px;background:var(--accent-wash);color:var(--accent)}
+details.databox[open]>summary::before{content:"－"}
+details.databox[open]>summary{border-bottom:1px solid var(--line)}
+details.databox .scroll{margin:0;border:0;border-radius:0;box-shadow:none}
+.note{font-size:13px;line-height:1.85;color:var(--muted);max-width:100%;overflow-wrap:anywhere;padding-left:12px;border-left:2px solid var(--line-2);margin:12px 0 18px}
+.sources{padding-left:0;list-style:none;counter-reset:s}
+.sources li{margin:0 0 8px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13px;line-height:1.8;max-width:none;overflow-wrap:anywhere;scroll-margin-top:80px}
+.sources li b{display:inline-block;font:700 11.5px/1 var(--sans);color:var(--accent);background:var(--accent-wash);padding:4px 7px;border-radius:5px;margin-right:8px;letter-spacing:.02em}
+.sources a{text-decoration:none;color:var(--soft)}
+.sources a:hover{color:var(--accent);text-decoration:underline}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--faint)}
+
+/* ---------- 回到顶部 ---------- */
+.top{position:fixed;right:22px;bottom:22px;z-index:40;width:38px;height:38px;border-radius:11px;border:1px solid var(--line-2);background:var(--paper);color:var(--soft);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s,border-color .15s,color .15s;box-shadow:var(--shadow)}
+.top.show{opacity:1;pointer-events:auto}
+.top:hover{border-color:var(--accent);color:var(--accent)}
+.top svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:22px 20px 72px}
+  .toc{position:fixed;inset:var(--nav-h) 0 0 0;z-index:45;max-height:none;background:var(--paper);border-top:1px solid var(--line);padding:20px 22px 40px;transform:translateX(-100%);transition:transform .22s ease;overflow:auto}
+  .toc.open{transform:none}
+  .toc-btn{display:inline-flex}
+  .kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  article{max-width:none}
+}
+@media (max-width:720px){
+  .wrap{padding:16px 14px 64px}
+  .topbar .in{padding:0 14px;gap:8px}
+  .brand span:not(.pill){display:none}
+  .hero{padding:22px 16px 20px;border-radius:16px}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi-i{padding:11px 13px}
+  .kpi-i .v{font-size:1.22rem}
+  .facts,.callouts{grid-template-columns:1fr}
+  .reason{padding:13px 14px;gap:11px}
+  .sec{margin-top:38px}
+  h3{margin-top:26px}
+  .chart{padding:12px 10px 8px}
+  .chart svg{min-height:150px}
+  td,th{padding:9px 12px}
+  .top{right:14px;bottom:14px}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  .topbar,.toc,.progress,.top{display:none!important}
+  body{background:#fff;color:#141820}
+  .wrap{display:block;max-width:none;padding:0}
+  .hero,.scroll,.chart,details.databox{box-shadow:none;break-inside:avoid}
+  .scroll{overflow:visible;border-color:#ccc}
+  table{white-space:normal;font-size:8.5pt}
+  a{color:#174889}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="in">
+    <button class="tbtn toc-btn" id="tocBtn" aria-expanded="false" aria-controls="toc">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>目录
+    </button>
+    <a class="brand" href="#decision"><b>拓维信息</b><span>002261.SZ</span><span class="pill pill-mid">暂缓买入</span></a>
+    <span class="sp"></span>
+    <button class="tbtn" id="themeBtn" aria-label="切换深浅色">
+      <svg viewBox="0 0 24 24" id="themeIcon"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>
+      <span id="themeTxt">深色</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="toc" id="toc" aria-label="目录">
+    <div class="toc-h">目录</div>
+    <nav><a class="toc-l1" href="#decision"><span class="n">结论</span>投资结论：暂缓买入</a>
+<a class="toc-l1" href="#prices"><span class="n">01</span>标的与龙头的股价变化</a>
+<a class="toc-l2" href="#prices-1"><span class="n">1.1</span>最新可核收盘</a>
+<a class="toc-l2" href="#prices-2"><span class="n">1.2</span>各区间涨跌幅</a>
+<a class="toc-l2" href="#prices-3"><span class="n">1.3</span>相对宽基超额（百分点）</a>
+<a class="toc-l2" href="#prices-4"><span class="n">1.4</span>过去一年持有风险</a>
+<a class="toc-l1" href="#events"><span class="n">02</span>这轮为什么涨</a>
+<a class="toc-l2" href="#events-1"><span class="n">2.1</span>两次公告与价格变化</a>
+<a class="toc-l1" href="#business"><span class="n">03</span>业务与行业竞争</a>
+<a class="toc-l2" href="#business-1"><span class="n">3.1</span>收入结构与业务兑现</a>
+<a class="toc-l1" href="#financials"><span class="n">04</span>季度财务与现金流</a>
+<a class="toc-l2" href="#financials-1"><span class="n">4.1</span>利润桥与经常性利润</a>
+<a class="toc-l2" href="#financials-2"><span class="n">4.2</span>现金回款、备货与短债</a>
+<a class="toc-l2" href="#financials-3"><span class="n">4.3</span>拓维信息单季度归母与扣非（亿元）</a>
+<a class="toc-l1" href="#comparables"><span class="n">05</span>同行利润与估值</a>
+<a class="toc-l2" href="#comparables-1"><span class="n">5.1</span>相同交易日估值与盈利</a>
+<a class="toc-l2" href="#comparables-2"><span class="n">5.2</span>同业单季归母净利润</a>
+<a class="toc-l2" href="#comparables-3"><span class="n">5.3</span>季末当时可见的估值</a>
+<a class="toc-l1" href="#capital"><span class="n">06</span>分红、资本配置与治理</a>
+<a class="toc-l2" href="#capital-1"><span class="n">6.1</span>股权激励与治理</a>
+<a class="toc-l1" href="#valuation"><span class="n">07</span>盈利情景与反向估值</a>
+<a class="toc-l2" href="#valuation-1"><span class="n">7.1</span>2026—2028 年盈利与现金流假设</a>
+<a class="toc-l2" href="#valuation-2"><span class="n">7.2</span>以 2027 年利润计算情景值</a>
+<a class="toc-l2" href="#valuation-3"><span class="n">7.3</span>反向估值与现金流交叉检验</a>
+<a class="toc-l1" href="#watch"><span class="n">08</span>催化剂、风险与改判条件</a>
+<a class="toc-l1" href="#sources"><span class="n">09</span>资料与口径</a></nav>
+  </aside>
+  <article>
+<section class="hero hero-mid" id="decision">
+  <div class="hero-eyebrow"><span class="tag tag-solid">深度分析</span><span class="dot"></span><span>深交所</span><span class="dot"></span><span>2026-12-08</span></div>
+  <div class="hero-head">
+    <div class="hero-title">
+      <h1>拓维信息<span class="code">002261.SZ</span></h1>
+      <p class="hero-sub">五连板后继续走高，接下来要看智能计算和鸿蒙业务能否带来持续利润与回款。</p>
+    </div>
+    <div class="rating rating-mid">
+      <span class="rating-k">投资评级</span>
+      <span class="rating-v">暂缓买入</span>
+      <span class="rating-s">未来 6–12 个月</span>
+    </div>
+  </div>
+  <div class="kpi"><div class="kpi-i"><span class="k">本轮区间涨幅</span><span class="v">+86.67%</span><span class="s up">11 月 25 日 → 12 月 8 日</span></div><div class="kpi-i"><span class="k">滚动 PE</span><span class="v">770<i>倍</i></span><span class="s">归母 TTM 0.582 亿元</span></div><div class="kpi-i"><span class="k">前三季扣非归母</span><span class="v">1,122<i>万元</i></span><span class="s">前三季归母 9,935 万元</span></div><div class="kpi-i"><span class="k">12 月 8 日换手</span><span class="v">29.55%</span><span class="s">成交额 114.03 亿元</span></div></div>
+  <h2 class="hero-h2"><span class="sec-num">结论</span>为什么给「暂缓买入」：3 条理由</h2>
+  <ol class="reasons">
+<li class="reason"><span class="reason-n">1</span><div class="reason-b">收盘价从 19.05 元升至 35.56 元，累计涨 86.67%，同期沪深300仅涨 2.97%。 <a class="ref" href="#src-market">[market]</a> <a class="ref" href="#src-marketcheck">[marketcheck]</a> <a class="ref" href="#src-index">[index]</a> <a class="ref" href="#src-indexcheck">[indexcheck]</a></div></li><li class="reason"><span class="reason-n">2</span><div class="reason-b">公司两次发布异动公告。12 月 3 日说明 AI 及鸿蒙生态业务收入规模仍小，对整体业绩贡献有限。 <a class="ref" href="#src-warn1">[warn1]</a> <a class="ref" href="#src-warn2">[warn2]</a></div></li><li class="reason"><span class="reason-n">3</span><div class="reason-b">前三季归母 9,935 万元，扣非只有 1,122 万元。按 70 倍 PE，现价仍需要约 6.4 亿元持续年化归母。 <a class="ref" href="#src-q326">[q326]</a> <a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-equity">[equity]</a> <a class="ref" href="#src-market">[market]</a></div></li>
+  </ol>
+  <div class="facts-wrap">
+    <div class="facts-t">估值与口径</div>
+    <dl class="facts"><div><dt>参考收盘</dt><dd>35.56 元 · 2026-12-08</dd></div><div><dt>判断期限</dt><dd>未来 6–12 个月</dd></div><div><dt>估值空间</dt><dd>基准情景 5.30 元（-85.10%），乐观情景 19.23 元（-45.93%）。</dd></div></dl>
+  </div>
+  <div class="callouts">
+    <div class="callout callout-bull">
+      <div class="callout-t"><span class="ico">▲</span>最强反方证据</div>
+      <p>第三季度营收同比 +43.84%，扣非归母 +31.55%。若项目持续放量、毛利保持并兑现回款，盈利增速有上修空间。</p>
+    </div>
+    <div class="callout callout-watch">
+      <div class="callout-t"><span class="ico">◆</span>改判条件</div>
+      <p>看年报及 2027 年上半年。若订单、验收和回款支持在 70 倍假设下约 6.4 亿元可持续年归母，重估现价。若价格先回落，需对经复核的基准价值留至少 20% 折让。</p>
+    </div>
+  </div>
+  <p class="note">信息截至 2026-12-08 · 财报 2026 年三季报，2026-10-26 披露</p>
+</section>
+<section id="prices" class="sec">
+<header class="sec-head"><span class="sec-num">01</span><h2>标的与龙头的股价变化</h2></header>
+<p class="lead">11 月 25 日至 12 月 8 日，拓维信息 +86.67%，神州数码 000034.SZ +41.47%，浪潮信息 000977.SZ +15.58%，中科曙光 603019.SH +16.46%，沪深300 000300.SH +2.97%。拓维相对沪深300超额 +83.70 个百分点。 <a class="ref" href="#src-market">[market]</a> <a class="ref" href="#src-shenzhou-price">[shenzhou-price]</a> <a class="ref" href="#src-inspur-price">[inspur-price]</a> <a class="ref" href="#src-sugon-price">[sugon-price]</a> <a class="ref" href="#src-index">[index]</a> <a class="ref" href="#src-indexstart">[indexstart]</a> <a class="ref" href="#src-indexcheck">[indexcheck]</a> <a class="ref" href="#src-calendar">[calendar]</a></p><p class="note">价格收益 · 日频 · 人民币原收盘价格，不含股息再投资。观察期内标的 11 月 30 日定向发行少量限售股，未涉及送转；神州数码 5 月转增、标的 9 月除息均位于图窗之前。共同日频覆盖 11 月 6 日至 12 月 8 日，较长涨跌、52 周与行业指数缺连续同口径序列。12 月 8 日股票使用老财富当日日线，当前个股日终源有单源限制。</p><figure class="chart"><svg viewBox="0 0 980 287" role="img" aria-label="各证券的相对走势（共同基日 = 100）"><title>各证券的相对走势（共同基日 = 100）</title><line x1="68" x2="950" y1="247.0" y2="247.0" class="gridline"/><text x="61" y="251.0" text-anchor="end">71.16</text><line x1="68" x2="950" y1="191.2" y2="191.2" class="gridline"/><text x="61" y="195.2" text-anchor="end">95.53</text><line x1="68" x2="950" y1="135.5" y2="135.5" class="gridline"/><text x="61" y="139.5" text-anchor="end">119.90</text><line x1="68" x2="950" y1="79.8" y2="79.8" class="gridline"/><text x="61" y="83.8" text-anchor="end">144.27</text><line x1="68" x2="950" y1="24.0" y2="24.0" class="gridline"/><text x="61" y="28.0" text-anchor="end">168.64</text><text x="68.0" y="276" text-anchor="start">2026-11-06</text><text x="950.0" y="276" text-anchor="end">2026-12-08</text><g data-series="0"><title>拓维信息</title><path d="M68.00,181.02 L150.69,183.12 L178.25,179.86 L205.81,179.97 L233.38,183.12 L260.94,176.92 L343.62,181.44 L371.19,168.40 L398.75,151.16 L426.31,175.34 L453.88,195.95 L536.56,199.42 L564.12,200.57 L591.69,209.51 L619.25,189.43 L646.81,167.35 L729.50,143.07 L757.06,116.37 L784.62,87.04 L812.19,85.15 L839.75,69.59 L922.44,62.86 L950.00,35.95" fill="none" stroke="#72a7ff" stroke-width="3.5"/></g><g data-series="1"><title>神州数码</title><path d="M68.00,181.02 L150.69,181.46 L178.25,179.38 L205.81,179.06 L233.38,184.07 L260.94,171.97 L343.62,174.92 L371.19,169.25 L398.75,159.11 L426.31,182.44 L453.88,205.10 L536.56,203.91 L564.12,204.23 L591.69,202.16 L619.25,198.24 L646.81,177.10 L729.50,153.77 L757.06,150.50 L784.62,124.57 L812.19,101.03 L839.75,96.89 L922.44,90.46 L950.00,116.07" fill="none" stroke="#f0a53c" stroke-width="2"/></g><g data-series="2"><title>浪潮信息</title><path d="M68.00,181.02 L150.69,179.28 L178.25,179.23 L205.81,175.04 L233.38,177.45 L260.94,185.25 L343.62,196.75 L371.19,202.48 L398.75,197.00 L426.31,214.55 L453.88,230.28 L536.56,226.50 L564.12,227.21 L591.69,235.05 L619.25,233.19 L646.81,215.51 L729.50,203.26 L757.06,207.95 L784.62,200.32 L812.19,200.48 L839.75,207.83 L922.44,211.40 L950.00,207.83" fill="none" stroke="#c396ff" stroke-width="2"/></g><g data-series="3"><title>中科曙光</title><path d="M68.00,181.02 L150.69,177.03 L178.25,177.47 L205.81,175.52 L233.38,173.28 L260.94,169.11 L343.62,173.48 L371.19,170.50 L398.75,165.50 L426.31,178.27 L453.88,193.76 L536.56,189.06 L564.12,192.87 L591.69,200.02 L619.25,205.43 L646.81,185.01 L729.50,174.13 L757.06,176.70 L784.62,166.09 L812.19,166.83 L839.75,173.04 L922.44,170.20 L950.00,165.50" fill="none" stroke="#45c8ab" stroke-width="2"/></g><g data-series="4"><title>沪深300</title><path d="M68.00,181.02 L150.69,180.92 L178.25,180.75 L205.81,179.81 L233.38,181.60 L260.94,183.16 L343.62,185.22 L371.19,185.41 L398.75,185.00 L426.31,184.94 L453.88,186.65 L536.56,186.44 L564.12,186.12 L591.69,189.82 L619.25,189.69 L646.81,180.52 L729.50,177.63 L757.06,179.44 L784.62,179.79 L812.19,180.70 L839.75,183.76 L922.44,184.41 L950.00,183.30" fill="none" stroke="#aebdce" stroke-width="2" stroke-dasharray="6 4"/></g></svg><figcaption class="legend"><span data-index="0"><i style="background:#72a7ff"></i>拓维信息</span><span data-index="1"><i style="background:#f0a53c"></i>神州数码</span><span data-index="2"><i style="background:#c396ff"></i>浪潮信息</span><span data-index="3"><i style="background:#45c8ab"></i>中科曙光</span><span data-index="4"><i style="background:#aebdce"></i>沪深300</span></figcaption></figure><p class="note">共同基日 2026-11-06 = 100。实线为股票，虚线为指数；缺测日断线。横轴为实际日期。</p><details class="databox"><summary>共同区间 2026-11-06 至 2026-12-08 的收盘与涨跌幅</summary><div class="scroll"><table><thead><tr><th scope="col">证券</th><th scope="col">单位</th><th scope="col">起点原价</th><th scope="col">终点原价</th><th scope="col">区间收益</th></tr></thead><tbody><tr class="self"><th scope="row">拓维信息</th><td>元</td><td>21.76</td><td>35.56</td><td><span class="up">+63.42%</span></td></tr><tr><th scope="row">神州数码</th><td>元</td><td>20.99</td><td>26.95</td><td><span class="up">+28.39%</span></td></tr><tr><th scope="row">浪潮信息</th><td>元</td><td>55.12</td><td>48.66</td><td><span class="down">-11.72%</span></td></tr><tr><th scope="row">中科曙光</th><td>元</td><td>77.4</td><td>82.65</td><td><span class="up">+6.78%</span></td></tr><tr><th scope="row">沪深300</th><td>点</td><td>4,054.28</td><td>4,013.84</td><td><span class="down">-1.00%</span></td></tr></tbody></table></div></details><details class="databox"><summary>查看走势原数（基日 = 100）</summary><div class="scroll"><table><thead><tr><th scope="col">日期</th><th scope="col">拓维信息</th><th scope="col">神州数码</th><th scope="col">浪潮信息</th><th scope="col">中科曙光</th><th scope="col">沪深300</th></tr></thead><tbody><tr><th scope="row">2026-11-06</th><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td></tr><tr><th scope="row">2026-11-09</th><td>99.08</td><td>99.81</td><td>100.76</td><td>101.74</td><td>100.05</td></tr><tr><th scope="row">2026-11-10</th><td>100.51</td><td>100.71</td><td>100.78</td><td>101.55</td><td>100.12</td></tr><tr><th scope="row">2026-11-11</th><td>100.46</td><td>100.86</td><td>102.61</td><td>102.40</td><td>100.53</td></tr><tr><th scope="row">2026-11-12</th><td>99.08</td><td>98.67</td><td>101.56</td><td>103.39</td><td>99.74</td></tr><tr><th scope="row">2026-11-13</th><td>101.79</td><td>103.95</td><td>98.15</td><td>105.21</td><td>99.06</td></tr><tr><th scope="row">2026-11-16</th><td>99.82</td><td>102.67</td><td>93.12</td><td>103.29</td><td>98.16</td></tr><tr><th scope="row">2026-11-17</th><td>105.51</td><td>105.15</td><td>90.62</td><td>104.60</td><td>98.08</td></tr><tr><th scope="row">2026-11-18</th><td>113.05</td><td>109.58</td><td>93.02</td><td>106.78</td><td>98.26</td></tr><tr><th scope="row">2026-11-19</th><td>102.48</td><td>99.38</td><td>85.34</td><td>101.20</td><td>98.29</td></tr><tr><th scope="row">2026-11-20</th><td>93.47</td><td>89.47</td><td>78.47</td><td>94.43</td><td>97.54</td></tr><tr><th scope="row">2026-11-23</th><td>91.96</td><td>90.00</td><td>80.12</td><td>96.49</td><td>97.63</td></tr><tr><th scope="row">2026-11-24</th><td>91.45</td><td>89.85</td><td>79.81</td><td>94.82</td><td>97.77</td></tr><tr><th scope="row">2026-11-25</th><td>87.55</td><td>90.76</td><td>76.38</td><td>91.69</td><td>96.15</td></tr><tr><th scope="row">2026-11-26</th><td>96.32</td><td>92.47</td><td>77.20</td><td>89.33</td><td>96.21</td></tr><tr><th scope="row">2026-11-27</th><td>105.97</td><td>101.72</td><td>84.92</td><td>98.26</td><td>100.22</td></tr><tr><th scope="row">2026-11-30</th><td>116.59</td><td>111.91</td><td>90.28</td><td>103.01</td><td>101.48</td></tr><tr><th scope="row">2026-12-01</th><td>128.26</td><td>113.34</td><td>88.23</td><td>101.89</td><td>100.69</td></tr><tr><th scope="row">2026-12-02</th><td>141.08</td><td>124.68</td><td>91.56</td><td>106.52</td><td>100.54</td></tr><tr><th scope="row">2026-12-03</th><td>141.91</td><td>134.97</td><td>91.49</td><td>106.20</td><td>100.14</td></tr><tr><th scope="row">2026-12-04</th><td>148.71</td><td>136.78</td><td>88.28</td><td>103.49</td><td>98.80</td></tr><tr><th scope="row">2026-12-07</th><td>151.65</td><td>139.59</td><td>86.72</td><td>104.73</td><td>98.52</td></tr><tr><th scope="row">2026-12-08</th><td>163.42</td><td>128.39</td><td>88.28</td><td>106.78</td><td>99.00</td></tr></tbody></table></div></details><h3 id="prices-1"><span class="h3-num">1.1</span>最新可核收盘</h3><div class="scroll"><table><thead><tr><th scope="col">证券</th><th scope="col">角色</th><th scope="col">代码</th><th scope="col">交易日</th><th scope="col">未复权收盘 / 指数点位</th><th scope="col">单位</th></tr></thead><tbody><tr class="self"><th scope="row">拓维信息</th><td>标的</td><td>002261.SZ</td><td>2026-12-08</td><td>35.56</td><td>元</td></tr><tr><th scope="row">神州数码</th><td>龙头</td><td>000034.SZ</td><td>2026-12-08</td><td>26.95</td><td>元</td></tr><tr><th scope="row">浪潮信息</th><td>龙头</td><td>000977.SZ</td><td>2026-12-08</td><td>48.66</td><td>元</td></tr><tr><th scope="row">中科曙光</th><td>龙头</td><td>603019.SH</td><td>2026-12-08</td><td>82.65</td><td>元</td></tr><tr><th scope="row">沪深300</th><td>宽基</td><td>000300.SH</td><td>2026-12-08</td><td>4,013.84</td><td>点</td></tr></tbody></table></div><h3 id="prices-2"><span class="h3-num">1.2</span>各区间涨跌幅</h3><div class="scroll"><table><thead><tr><th scope="col">证券</th><th scope="col">1日</th><th scope="col">1个月</th><th scope="col">3个月</th><th scope="col">6个月</th><th scope="col">年初至今</th><th scope="col">1年</th><th scope="col">3年</th></tr></thead><tbody><tr class="self"><th scope="row">拓维信息</th><td><span class="up">+7.76%</span></td><td><span class="up">+63.42%</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">神州数码</th><td><span class="down">-8.02%</span></td><td><span class="up">+28.39%</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">浪潮信息</th><td><span class="up">+1.80%</span></td><td><span class="down">-11.72%</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">中科曙光</th><td><span class="up">+1.96%</span></td><td><span class="up">+6.78%</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">沪深300</th><td><span class="up">+0.49%</span></td><td><span class="down">-1.00%</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><h3 id="prices-3"><span class="h3-num">1.3</span>相对宽基超额（百分点）</h3><div class="scroll"><table><thead><tr><th scope="col">证券</th><th scope="col">1日</th><th scope="col">1个月</th><th scope="col">3个月</th><th scope="col">6个月</th><th scope="col">年初至今</th><th scope="col">1年</th><th scope="col">3年</th></tr></thead><tbody><tr class="self"><th scope="row">拓维信息</th><td>+7.26 pp</td><td>+64.42 pp</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">神州数码</th><td>-8.51 pp</td><td>+29.39 pp</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">浪潮信息</th><td>+1.31 pp</td><td>-10.72 pp</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">中科曙光</th><td>+1.47 pp</td><td>+7.78 pp</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">沪深300</th><td>+0.00 pp</td><td>+0.00 pp</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="note">截至 2026-12-08，各列起点 1日 2026-12-07 · 1个月 2026-11-06 · 3个月 缺历史 · 6个月 缺历史 · 年初至今 缺历史 · 1年 缺历史 · 3年 缺历史。— 表示端点或历史不足。</p><h3 id="prices-4"><span class="h3-num">1.4</span>过去一年持有风险</h3><div class="scroll"><table><thead><tr><th scope="col">证券</th><th scope="col">最大回撤</th><th scope="col">年化波动率</th></tr></thead><tbody><tr class="self"><th scope="row">拓维信息</th><td>—</td><td>—</td></tr><tr><th scope="row">神州数码</th><td>—</td><td>—</td></tr><tr><th scope="row">浪潮信息</th><td>—</td><td>—</td></tr><tr><th scope="row">中科曙光</th><td>—</td><td>—</td></tr><tr><th scope="row">沪深300</th><td>—</td><td>—</td></tr></tbody></table></div><p class="note">以同一完整基准日历的收盘序列计，日收益样本标准差按 √252 年化。窗口不全记为 —。</p><details class="databox"><summary>52 周收盘区间与距高点幅度</summary><div class="scroll"><table><thead><tr><th scope="col">证券</th><th scope="col">单位</th><th scope="col">未复权最低收盘</th><th scope="col">未复权最高收盘</th><th scope="col">收益序列距峰值</th></tr></thead><tbody><tr class="self"><th scope="row">拓维信息</th><td>元</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">神州数码</th><td>元</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">浪潮信息</th><td>元</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">中科曙光</th><td>元</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">沪深300</th><td>点</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="note">原价高低不消除拆送影响；距峰值列采用图中同口径序列。区间按最近 52 周完整日频计算。</p></details><details class="databox"><summary>各季样本末笔及截止日未复权收盘</summary><div class="scroll"><table><thead><tr><th scope="col">观测日</th><th scope="col">拓维信息（元）</th><th scope="col">神州数码（元）</th><th scope="col">浪潮信息（元）</th><th scope="col">中科曙光（元）</th><th scope="col">沪深300（点）</th></tr></thead><tbody><tr><th scope="row">2026-12-08</th><td>35.56</td><td>26.95</td><td>48.66</td><td>82.65</td><td>4,013.84</td></tr></tbody></table></div></details>
+</section>
+<section id="events" class="sec">
+<header class="sec-head"><span class="sec-num">02</span><h2>这轮为什么涨</h2></header>
+<p class="lead">11 月 25 日收于 19.05 元，随后 5 个交易日均以接近 10% 的涨幅收盘，到 12 月 2 日累计上涨 61.15%。12 月 8 日收于 35.56 元，较 11 月 25 日累计上涨 86.67%，同期相对沪深300多涨 83.70 个百分点。<a class="ref" href="#src-market">[market]</a> <a class="ref" href="#src-marketcheck">[marketcheck]</a> <a class="ref" href="#src-index">[index]</a> <a class="ref" href="#src-indexcheck">[indexcheck]</a></p>
+<h3 id="events-1"><span class="h3-num">2.1</span>两次公告与价格变化</h3>
+<div class="scroll"><table><thead><tr><th>窗口</th><th>交易日端点</th><th>拓维信息 002261.SZ</th><th>神州数码 000034.SZ</th><th>浪潮信息 000977.SZ</th><th>中科曙光 603019.SH</th><th>沪深300 000300.SH</th><th>超额（百分点）</th></tr></thead><tbody><tr><td>涨停前至五连板结束</td><td class="twrap">2026-11-25 至 2026-12-02</td><td><span class="up">+61.15%</span></td><td><span class="up">+37.38%</span></td><td><span class="up">+19.88%</span></td><td><span class="up">+16.18%</span></td><td><span class="up">+4.56%</span></td><td>+56.59</td></tr><tr><td>澄清公告后至最新收盘</td><td class="twrap">2026-12-02 至 2026-12-08</td><td><span class="up">+15.83%</span></td><td><span class="up">+2.98%</span></td><td><span class="down">-3.59%</span></td><td><span class="up">+0.24%</span></td><td><span class="down">-1.53%</span></td><td>+17.36</td></tr><tr><td>本轮累计</td><td class="twrap">2026-11-25 至 2026-12-08</td><td><span class="up">+86.67%</span></td><td><span class="up">+41.47%</span></td><td><span class="up">+15.58%</span></td><td><span class="up">+16.46%</span></td><td><span class="up">+2.97%</span></td><td>+83.70</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>日期</th><th>已披露事件</th><th>价格与解读</th></tr></thead><tbody><tr><td>2026-11-25</td><td class="twrap">限制性股票首次授予登记公告，新增 179.60 万股于 11 月 30 日上市</td><td class="twrap">当天收于 19.05 元。认购款约 0.23 亿元，属于激励安排。</td></tr><tr><td>2026-11-26</td><td class="twrap">开源鸿蒙与国产算力题材活跃，公司发布参会与产品案例信息</td><td class="twrap">首个涨停收于 20.96 元。题材与个股同涨，单一驱动无法从公开信息确认。</td></tr><tr><td>2026-12-01</td><td class="twrap">公司披露前 3 日累计涨幅偏离 22.51%，称经营环境无重大变化</td><td class="twrap">11 月 30 日收于 25.37 元，12 月 1 日收于 27.91 元。</td></tr><tr><td>2026-12-03</td><td class="twrap">公司再次澄清，前 2 日累计涨幅偏离 21.46%，AI 与鸿蒙生态收入体量和整体利润贡献有限</td><td class="twrap">12 月 2 日收于 30.70 元，换手 26.52%；随后股价继续上行。</td></tr><tr><td>2026-12-08</td><td class="twrap">日线收于 35.56 元，当日 +7.76%</td><td class="twrap">日内 30.50–36.03 元，振幅约 16.76%，成交额 114.03 亿元、换手 29.55%。</td></tr></tbody></table></div>
+<p>算力同行普遍跟涨，离公司业务最近的神州数码同期上涨 41.47%。拓维涨幅更大，并在多次澄清后继续上涨。公开证据支持市场集中交易华为算力与鸿蒙预期，截至研究日可验证的新增收入与利润信息主要仍来自 10 月三季报。<a class="ref" href="#src-warn1">[warn1]</a> <a class="ref" href="#src-warn2">[warn2]</a> <a class="ref" href="#src-rally">[rally]</a> <a class="ref" href="#src-event">[event]</a> <a class="ref" href="#src-equity">[equity]</a></p>
+<p class="note">异常波动公告的偏离值采用交易所口径。表中超额是相对于沪深300的区间收益差。日线采用老财富收盘栏；12 月 8 日其他股票行情页面多停在盘中，拓维成交数据以老财富为准。沪深300当日由新浪 15:35 报价交叉核对。只在核验过的事件窗口对比日频表现。</p><p><a class="ref" href="#src-warn1">[warn1]</a> <a class="ref" href="#src-warn2">[warn2]</a> <a class="ref" href="#src-market">[market]</a> <a class="ref" href="#src-event">[event]</a></p>
+</section>
+<section id="business" class="sec">
+<header class="sec-head"><span class="sec-num">03</span><h2>业务与行业竞争</h2></header>
+<p class="lead">拓维信息系统股份有限公司 2008 年在深交所上市，人民币普通 A 股。最新公开发行后总股本 12.6172 亿股，无限售流通 A 股约 11.4611 亿股。李新宇持股 1.4794 亿股，授予登记后占 11.73%。<a class="ref" href="#src-fy24">[fy24]</a> <a class="ref" href="#src-q326">[q326]</a> <a class="ref" href="#src-equity">[equity]</a> <a class="ref" href="#src-capital">[capital]</a></p>
+<h3 id="business-1"><span class="h3-num">3.1</span>收入结构与业务兑现</h3>
+<div class="scroll"><table><thead><tr><th>业务</th><th>2025 年营收</th><th>2026 上半年营收</th><th>上半年占比</th><th>收入同比</th><th>上半年毛利率</th><th>上半年毛利</th></tr></thead><tbody><tr><td>软件及服务</td><td>21.31 亿</td><td>9.60 亿</td><td>73.24%</td><td><span class="up">+1.11%</span></td><td>9.32%</td><td>0.90 亿</td></tr><tr><td>智能计算产品</td><td>8.49 亿</td><td>1.90 亿</td><td>14.49%</td><td><span class="down">−33.08%</span></td><td>34.28%</td><td>0.65 亿</td></tr><tr><td>其他（含游戏）</td><td>1.91 亿</td><td>1.61 亿</td><td>12.27%</td><td><span class="up">+122.17%</span></td><td>56.43%</td><td>0.91 亿</td></tr></tbody></table></div>
+<p>2025 年智能计算收入由 20.72 亿元降至 8.49 亿元，全年智能计算毛利率为 12.60%。2026 年上半年公司解释部分项目验收节奏放慢，同期该业务毛利率升至 34.28%。上半年智能计算毛利约 0.65 亿元，上年同期约 0.48 亿元，规模与毛利方向不同。游戏收入增长推动其他业务，毛利约占上半年三类业务毛利的 37%。<a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-h126">[h126]</a></p>
+<div class="scroll"><table><thead><tr><th>主题</th><th>披露事实</th><th>规模与跟踪指标</th></tr></thead><tbody><tr><td>华为鲲鹏与昇腾</td><td class="twrap">兆瀚服务器及整机方案，湖南湘江鲲鹏和贵州云上鲲鹏承担部分业务</td><td class="twrap">智能计算为更宽披露口径。跟踪中标金额、合同额、验收、毛利与回款。</td></tr><tr><td>开源鸿蒙</td><td class="twrap">开鸿智谷参与行业发行版和场景应用，公开展示产品</td><td class="twrap">开鸿智谷上半年营收 480 万元、净亏 2,551 万元；它是子公司口径。</td></tr><tr><td>AI 应用与机器人</td><td class="twrap">市场围绕 AI、鸿蒙等主题交易；公司提示相关业务仍在培育</td><td class="twrap">没有可复核的机器人收入拆分或新签订单规模，估值情景暂不另计。</td></tr></tbody></table></div>
+<p>2026 年上半年财报列示剩余履约义务 15.63 亿元，其中约 13.13 亿元预计下半年确认，覆盖不同种类的履约义务。后续以项目交付、验收时点与公司分部披露验证。中南地区约占上半年收入 70%，年报披露 2025 年前五大供应商占采购额 64.31%。<a class="ref" href="#src-h126">[h126]</a> <a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-warn2">[warn2]</a></p><p><a class="ref" href="#src-fy24">[fy24]</a> <a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-h126">[h126]</a> <a class="ref" href="#src-q326">[q326]</a></p>
+</section>
+<section id="financials" class="sec">
+<header class="sec-head"><span class="sec-num">04</span><h2>季度财务与现金流</h2></header>
+<p class="lead">三季度单季营收 11.10 亿元，同比增长 43.84%；归母 0.30 亿元，增长 15.67%；扣非 0.26 亿元，增长 31.55%。这是此轮定价最有力的经营证据。前三季归母仍下降 5.25%，扣非净利率只有 0.46%。<a class="ref" href="#src-q326">[q326]</a></p>
+<details class="databox"><summary>展开 2024—2026 单季利润及经营现金流</summary><div class="scroll"><table><thead><tr><th>报告期</th><th>营收（亿元）</th><th>营收同比</th><th>归母（亿元）</th><th>归母同比</th><th>扣非（亿元）</th><th>归母净利率</th><th>毛利率</th><th>经营现金流（亿元）</th></tr></thead><tbody><tr><td>2024 Q1</td><td>8.1257</td><td>—</td><td>0.0605</td><td>—</td><td>0.0463</td><td>0.74%</td><td>—</td><td>-2.8729</td></tr><tr><td>2024 Q2</td><td>9.1589</td><td>—</td><td>-0.0272</td><td>—</td><td>-0.0080</td><td><span class="down">-0.30%</span></td><td>—</td><td>-0.6916</td></tr><tr><td>2024 Q3</td><td>12.1649</td><td>—</td><td>0.0768</td><td>—</td><td>0.0581</td><td>0.63%</td><td>—</td><td>5.4959</td></tr><tr><td>2024 Q4</td><td>11.6222</td><td>—</td><td>-1.1151</td><td>—</td><td>-1.1093</td><td><span class="down">-9.59%</span></td><td>—</td><td>5.8144</td></tr><tr><td>2025 Q1</td><td>6.2302</td><td><span class="down">-23.33%</span></td><td>0.6535</td><td><span class="up">+979.75%</span></td><td>-0.2463</td><td>10.49%</td><td>13.86%</td><td>0.4966</td></tr><tr><td>2025 Q2</td><td>6.8339</td><td><span class="down">-25.39%</span></td><td>0.1346</td><td>扭亏 / +0.16 亿</td><td>0.1123</td><td>1.97%</td><td>18.32%</td><td>2.4380</td></tr><tr><td>2025 Q3</td><td>7.7196</td><td><span class="down">-36.54%</span></td><td>0.2604</td><td><span class="up">+239.19%</span></td><td>0.1942</td><td>3.37%</td><td>20.05%</td><td>4.8235</td></tr><tr><td>2025 Q4</td><td>10.9264</td><td><span class="down">-5.99%</span></td><td>-0.4111</td><td><span class="up">+63.14%</span></td><td>-0.4621</td><td><span class="down">-3.76%</span></td><td>—</td><td>0.0240</td></tr><tr><td>2026 Q1</td><td>5.9358</td><td><span class="down">-4.72%</span></td><td>0.6146</td><td><span class="down">-5.96%</span></td><td>-0.0775</td><td>10.35%</td><td>17.21%</td><td>-2.5208</td></tr><tr><td>2026 Q2</td><td>7.1795</td><td><span class="up">+5.06%</span></td><td>0.0777</td><td><span class="down">-42.28%</span></td><td>-0.0657</td><td>1.08%</td><td>19.97%</td><td>3.2730</td></tr><tr><td>2026 Q3</td><td>11.1039</td><td><span class="up">+43.84%</span></td><td>0.3013</td><td><span class="up">+15.67%</span></td><td>0.2554</td><td>2.71%</td><td>16.58%</td><td>2.2348</td></tr></tbody></table></div></details>
+<p class="note">Q2 由半年减一季，Q3 由前三季减半年，Q4 由全年减前三季。2025 年报管理层讨论处 Q4 归母与财务指标表差 30 元，采用后者及全年减前三季。毛利按同一期间合并收入减成本复算，尚未逐季复核的格子留空。2026 年 Q4 尚未披露。</p>
+<h3 id="financials-1"><span class="h3-num">4.1</span>利润桥与经常性利润</h3>
+<p>前三季归母 0.9935 亿元，其中非经常损益 0.8813 亿元，占 88.7%。单项应收款减值准备转回 0.8011 亿元，金融资产公允价值与处置类 0.1127 亿元，委托管理资产损益 0.0362 亿元，政府补助 0.0477 亿元，其余处置、营业外及税务等合计抵减约 0.1164 亿元。一季度已确认单项减值转回 0.66 亿元。单季 Q3 归母与扣非仅差约 458 万元，质量较上半年改善。<a class="ref" href="#src-q126">[q126]</a> <a class="ref" href="#src-q326">[q326]</a></p>
+<p>前三季综合毛利从 3.66 亿元升至 4.30 亿元，毛利率约从 17.62% 升至 17.74%。公司披露信用减值收益由 0.04 亿升至 0.55 亿，公允价值变动收益由 0.76 亿降至 0.09 亿，费用与项目结构继续影响利润转化。<a class="ref" href="#src-q326">[q326]</a></p>
+<h3 id="financials-2"><span class="h3-num">4.2</span>现金回款、备货与短债</h3>
+<div class="scroll"><table><thead><tr><th>报告期</th><th>经营现金流（亿）</th><th>购建长期资产（亿）</th><th>简化 FCF（亿）</th></tr></thead><tbody><tr><td>2024 全年</td><td>7.7458</td><td>1.2612</td><td>6.4846</td></tr><tr><td>2025 全年</td><td>7.7822</td><td>0.8343</td><td>6.9479</td></tr><tr><td>2025 前三季</td><td>7.7582</td><td>0.6795</td><td>7.0786</td></tr><tr><td>2026 前三季</td><td>2.9870</td><td>0.4766</td><td>2.5104</td></tr></tbody></table></div>
+<p>销售商品和提供劳务收到的现金同比增加约 2.53 亿元，同期采购付款增加约 6.56 亿元，经营现金流减少 4.77 亿元。三季报列示的合并现金流中，购建支出用于上表计算，单独的收购支付项目未列数。简化 FCF 包含营运资金变化。现金等价物 8.8402 亿元年初余额加经营、投资、筹资及汇率变动，得期末 7.8897 亿元。<a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-q326">[q326]</a></p>
+<details class="databox"><summary>展开关键资产负债表项目</summary><div class="scroll"><table><thead><tr><th>项目</th><th>2025 年末（亿元）</th><th>2026 Q3 末（亿元）</th><th>观察</th></tr></thead><tbody><tr><td>货币资金</td><td>10.7182</td><td>8.8534</td><td class="twrap">期末现金及等价物 7.8897 亿元，货币资金口径更宽。</td></tr><tr><td>应收账款</td><td>7.4249</td><td>7.6864</td><td>较年初增加 0.2614 亿元。</td></tr><tr><td>存货</td><td>6.1583</td><td>7.9425</td><td>较年初增加 1.7842 亿元。</td></tr><tr><td>合同资产</td><td>0.1772</td><td>0.1186</td><td>公司解释为收回项目质保金。</td></tr><tr><td>预付款项</td><td>1.2845</td><td>2.0662</td><td>公司解释为增加采购预付款。</td></tr><tr><td>合同负债</td><td>3.1093</td><td>5.7116</td><td class="twrap">预收金额增加，后续跟踪实际验收收入。</td></tr><tr><td>短借与一年内到期负债</td><td>3.4077</td><td>0.7079</td><td class="twrap">期末等价物约为该余额的 11.1 倍。</td></tr><tr><td>长期借款</td><td>1.2350</td><td>0.0000</td><td>公司说明当期偿还银行借款。</td></tr><tr><td>开发支出</td><td>0.0989</td><td>0.4169</td><td class="twrap">账面余额增长 321.49%，关注转无形资产后摊销。</td></tr><tr><td>商誉</td><td>0.4055</td><td>0.4055</td><td>三季度末与年初相同。</td></tr></tbody></table></div></details>
+<p>前三季加权 ROE 3.83%，上年同期 4.13%。利润率和采购占款是主要观察项。按期初、期末平均归母权益粗算，前三季归母利润约为平均权益的 3.86%。现金及等价物覆盖已列示短债约 11 倍，采购扩张时继续看预付、库存与可动用授信。<a class="ref" href="#src-q326">[q326]</a></p><h3 id="financials-3"><span class="h3-num">4.3</span>拓维信息单季度归母与扣非（亿元）</h3><figure class="chart"><svg viewBox="0 0 980 287" role="img" aria-label="拓维信息单季度归母与扣非（亿元）"><title>拓维信息单季度归母与扣非（亿元）</title><line x1="68" x2="950" y1="247.0" y2="247.0" class="gridline"/><text x="61" y="251.0" text-anchor="end">-1.22</text><line x1="68" x2="950" y1="191.2" y2="191.2" class="gridline"/><text x="61" y="195.2" text-anchor="end">-0.73</text><line x1="68" x2="950" y1="135.5" y2="135.5" class="gridline"/><text x="61" y="139.5" text-anchor="end">-0.23</text><line x1="68" x2="950" y1="79.8" y2="79.8" class="gridline"/><text x="61" y="83.8" text-anchor="end">0.26</text><line x1="68" x2="950" y1="24.0" y2="24.0" class="gridline"/><text x="61" y="28.0" text-anchor="end">0.76</text><text x="68.0" y="276" text-anchor="start">2024 Q1</text><text x="950.0" y="276" text-anchor="end">2026 Q3</text><g data-series="0"><title>归母净利润</title><path d="M68.00,102.71 L156.20,112.58 L244.40,100.87 L332.60,235.05 L420.80,35.95 L509.00,94.36 L597.20,80.20 L685.40,155.80 L773.60,40.33 L861.80,100.77 L950.00,75.60" fill="none" stroke="#72a7ff" stroke-width="3.5"/></g><g data-series="1"><title>扣非归母净利润</title><path d="M68.00,104.30 L156.20,110.42 L244.40,102.98 L332.60,234.40 L420.80,137.24 L509.00,96.87 L597.20,87.65 L685.40,161.54 L773.60,118.24 L861.80,116.91 L950.00,80.76" fill="none" stroke="#f0a53c" stroke-width="2"/></g></svg><figcaption class="legend"><span data-index="0"><i style="background:#72a7ff"></i>归母净利润</span><span data-index="1"><i style="background:#f0a53c"></i>扣非归母净利润</span></figcaption></figure><details class="databox"><summary>查看图表数据</summary><div class="scroll"><table><thead><tr><th scope="col">期间</th><th scope="col">归母净利润</th><th scope="col">扣非归母净利润</th></tr></thead><tbody><tr><th scope="row">2024 Q1</th><td>0.06</td><td>0.05</td></tr><tr><th scope="row">2024 Q2</th><td>-0.03</td><td>-0.01</td></tr><tr><th scope="row">2024 Q3</th><td>0.08</td><td>0.06</td></tr><tr><th scope="row">2024 Q4</th><td>-1.12</td><td>-1.11</td></tr><tr><th scope="row">2025 Q1</th><td>0.65</td><td>-0.25</td></tr><tr><th scope="row">2025 Q2</th><td>0.13</td><td>0.11</td></tr><tr><th scope="row">2025 Q3</th><td>0.26</td><td>0.19</td></tr><tr><th scope="row">2025 Q4</th><td>-0.41</td><td>-0.46</td></tr><tr><th scope="row">2026 Q1</th><td>0.61</td><td>-0.08</td></tr><tr><th scope="row">2026 Q2</th><td>0.08</td><td>-0.07</td></tr><tr><th scope="row">2026 Q3</th><td>0.30</td><td>0.26</td></tr></tbody></table></div></details><p class="note">2026 年第四季度尚未披露。季度累计拆分详见上表。 <a class="ref" href="#src-fy24">[fy24]</a> <a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-q126">[q126]</a> <a class="ref" href="#src-h126">[h126]</a> <a class="ref" href="#src-q326">[q326]</a></p><p><a class="ref" href="#src-fy24">[fy24]</a> <a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-q126">[q126]</a> <a class="ref" href="#src-h126">[h126]</a> <a class="ref" href="#src-q326">[q326]</a></p>
+</section>
+<section id="comparables" class="sec">
+<header class="sec-head"><span class="sec-num">05</span><h2>同行利润与估值</h2></header>
+<p class="lead">选三家有服务器或国产算力业务的上市公司。神州数码的华为生态整机与拓维最接近，浪潮信息和中科曙光分别锚定服务器规模和高端计算。集团财务含分销、咨询或其他软硬件业务，未取得四家公司同市场、同产品口径的核实份额，横比用于看盈利兑现与估值量级。<a class="ref" href="#src-shenzhou">[shenzhou]</a> <a class="ref" href="#src-shenzhou-fy">[shenzhou-fy]</a> <a class="ref" href="#src-inspur">[inspur]</a> <a class="ref" href="#src-sugon">[sugon]</a> <a class="ref" href="#src-sugon-fy">[sugon-fy]</a></p>
+<h3 id="comparables-1"><span class="h3-num">5.1</span>相同交易日估值与盈利</h3>
+<div class="scroll"><table><thead><tr><th>公司</th><th>可比业务</th><th>前三季营收/亿</th><th>归母/亿</th><th>单季 Q3 归母/亿</th><th>扣非/亿</th><th>归母净利率</th><th>加权 ROE</th><th>12/08 市值/亿</th><th>TTM 归母/亿</th><th>PE/倍</th><th>PB/倍</th></tr></thead><tbody><tr class="self"><td>拓维信息 002261.SZ</td><td>软件服务、智能计算、游戏</td><td>24.22</td><td>0.99</td><td>0.30</td><td>0.11</td><td>4.10%</td><td>3.83%</td><td>448.67</td><td>0.582</td><td>770.4</td><td>17.2</td></tr><tr><td>神州数码 000034.SZ</td><td>IT 分销、云与神州鲲泰整机</td><td>1367.26</td><td>7.80</td><td>2.84</td><td>7.25</td><td>0.57%</td><td>6.85%</td><td>274.01</td><td>6.329</td><td>43.3</td><td>2.3</td></tr><tr><td>浪潮信息 000977.SZ</td><td>通用、AI 服务器与液冷</td><td>1293.29</td><td>39.32</td><td>9.80</td><td>34.41</td><td>3.04%</td><td>16.64%</td><td>714.56</td><td>48.629</td><td>14.7</td><td>2.8</td></tr><tr><td>中科曙光 603019.SH</td><td>高性能计算、IT 设备及配套软件</td><td>122.38</td><td>17.25</td><td>7.53</td><td>15.53</td><td>14.09%</td><td>7.48%</td><td>1208.57</td><td>29.347</td><td>41.2</td><td>5.0</td></tr></tbody></table></div>
+<p>三家可比公司正值 TTM PE 中位约 41.2 倍。拓维按公告股本和同口径累计归母复算达 770 倍。浪潮信息前三季经营现金流 −64.01 亿元、神州数码 −27.30 亿元，算力放量也需要结合存货与回款评估。中科曙光市盈率约 40 倍，但其集团业务、研发模式和盈利质量仍有差异。</p>
+<p class="note">TTM＝2025 全年＋2026 前三季−2025 前三季。PB 使用最近披露的归母权益；同业数字按资料可得精度展示，神州数码归母权益约 117.40 亿元，含季报列报的其他权益工具影响，表中 PB 为归母权益口径。中科曙光约按注销后股本，波动幅度在表内精度以内。三家估值对应集团的全部业务，神州数码 5 月转增已反映在当前股本。<a class="ref" href="#src-shenzhou-div">[shenzhou-div]</a> <a class="ref" href="#src-sugon-cap">[sugon-cap]</a> <a class="ref" href="#src-sugon-prev">[sugon-prev]</a> <a class="ref" href="#src-inspur-fy">[inspur-fy]</a></p>
+<h3 id="comparables-2"><span class="h3-num">5.2</span>同业单季归母净利润</h3>
+<details class="databox"><summary>展开四家公司 2024—2026 年单季归母（亿元）</summary><div class="scroll"><table><thead><tr><th>报告期</th><th>拓维信息 002261.SZ</th><th>神州数码 000034.SZ</th><th>浪潮信息 000977.SZ</th><th>中科曙光 603019.SH</th></tr></thead><tbody><tr><td>2024 Q1</td><td>0.0605</td><td>2.3493</td><td>3.0646</td><td>1.4258</td></tr><tr><td>2024 Q2</td><td>-0.0272</td><td>2.7442</td><td>2.9055</td><td>4.2058</td></tr><tr><td>2024 Q3</td><td>0.0768</td><td>3.8419</td><td>6.9726</td><td>2.0636</td></tr><tr><td>2024 Q4</td><td>-1.1151</td><td>-1.4084</td><td>9.9750</td><td>11.4163</td></tr><tr><td>2025 Q1</td><td>0.6535</td><td>2.1727</td><td>4.6266</td><td>1.8647</td></tr><tr><td>2025 Q2</td><td>0.1346</td><td>2.0911</td><td>3.3598</td><td>5.4219</td></tr><tr><td>2025 Q3</td><td>0.2604</td><td>2.4365</td><td>6.8340</td><td>2.3745</td></tr><tr><td>2025 Q4</td><td>-0.4111</td><td>-1.4709</td><td>9.3082</td><td>12.1018</td></tr><tr><td>2026 Q1</td><td>0.6146</td><td>2.3599</td><td>6.0487</td><td>2.2542</td></tr><tr><td>2026 Q2</td><td>0.0777</td><td>2.6006</td><td>23.4684</td><td>7.4597</td></tr><tr><td>2026 Q3</td><td>0.3013</td><td>2.8393</td><td>9.8040</td><td>7.5318</td></tr></tbody></table></div></details>
+<p>这 11 个季度中，拓维 3 季为亏损，神州数码 2 季为亏损，浪潮信息和中科曙光各季归母均为正。中科曙光 2026 Q1 取业绩快报，Q2 用正式半年报减该披露值；其余跨季按同期财报拆分。<a class="ref" href="#src-sz-fy24">[sz-fy24]</a> <a class="ref" href="#src-shenzhou-fy">[shenzhou-fy]</a> <a class="ref" href="#src-sz-q126">[sz-q126]</a> <a class="ref" href="#src-sz-h126">[sz-h126]</a> <a class="ref" href="#src-inspur-fy24">[inspur-fy24]</a> <a class="ref" href="#src-inspur-fy25">[inspur-fy25]</a> <a class="ref" href="#src-inspur-fy">[inspur-fy]</a> <a class="ref" href="#src-sugon-fy24">[sugon-fy24]</a> <a class="ref" href="#src-sugon-fy">[sugon-fy]</a> <a class="ref" href="#src-sugon-h126">[sugon-h126]</a> <a class="ref" href="#src-sugon-q126">[sugon-q126]</a></p>
+<h3 id="comparables-3"><span class="h3-num">5.3</span>季末当时可见的估值</h3>
+<div class="scroll"><table><thead><tr><th>收盘日</th><th>原价/元</th><th>股本/亿股</th><th>当时最新定期报告</th><th>当时 TTM 归母/亿</th><th>PE/倍</th><th>PB/倍</th><th>季报归属复算</th><th>复算 PE</th><th>复算 PB</th></tr></thead><tbody><tr><td>2025-09-30</td><td>36.14</td><td>12.5958</td><td>2025 半年报</td><td>-0.2503</td><td>NM</td><td>17.7</td><td>2025 三季报</td><td>NM</td><td>17.5</td></tr><tr><td>2025-12-31</td><td>33.10</td><td>12.5983</td><td>2025 三季报</td><td>-0.0666</td><td>NM</td><td>16.0</td><td>2025 年报</td><td>654.2</td><td>16.4</td></tr><tr><td>2026-03-31</td><td>34.18</td><td>12.5996</td><td>2025 三季报</td><td>-0.0666</td><td>NM</td><td>16.5</td><td>2026 一季报</td><td>719.6</td><td>16.5</td></tr><tr><td>2026-06-30</td><td>28.01</td><td>12.5997</td><td>2026 一季报</td><td>0.5985</td><td>589.7</td><td>13.6</td><td>2026 半年报</td><td>651.6</td><td>13.5</td></tr><tr><td>2026-09-30</td><td>23.72</td><td>12.5993</td><td>2026 半年报</td><td>0.5416</td><td>551.8</td><td>11.4</td><td>2026 三季报</td><td>513.1</td><td>11.4</td></tr><tr><td>2026-12-08</td><td>35.56</td><td>12.6172</td><td>2026 三季报</td><td>0.5824</td><td>770.4</td><td>17.2</td><td>同左</td><td>770.4</td><td>17.2</td></tr></tbody></table></div>
+<p>以 2026-09-30 为例，23.72 元 × 12.5993 亿股＝298.85 亿元。当时可用 2026 半年报，滚动归母 0.5416 亿元，PE 约 552 倍。10 月 26 日三季报公开后，用该季归属利润复算同一个历史收盘则约 513 倍。12 月 8 日市值约 449 亿元，按三季报滚动归母 0.5824 亿元复算约 770 倍。</p>
+<p class="note">使用截至当日已公开的定期财报原口径，盘后披露或只有公告日期时从下一交易日采用。盈利非正记 NM；资料待复核记 —。2025 Q3 前季和 2024 各季的未复权价格与当期股本没有成套核验。同行逐季 PE/PB 尚未做历史披露版本与股本重建，以同日快照为准。<a class="ref" href="#src-quarter-prices">[quarter-prices]</a> <a class="ref" href="#src-capital">[capital]</a> <a class="ref" href="#src-fy24">[fy24]</a> <a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-h125">[h125]</a> <a class="ref" href="#src-q325">[q325]</a> <a class="ref" href="#src-q126">[q126]</a> <a class="ref" href="#src-h126">[h126]</a> <a class="ref" href="#src-q326">[q326]</a></p><p><a class="ref" href="#src-q326">[q326]</a> <a class="ref" href="#src-shenzhou">[shenzhou]</a> <a class="ref" href="#src-inspur">[inspur]</a> <a class="ref" href="#src-sugon">[sugon]</a> <a class="ref" href="#src-quarter-prices">[quarter-prices]</a> <a class="ref" href="#src-capital">[capital]</a></p>
+</section>
+<section id="capital" class="sec">
+<header class="sec-head"><span class="sec-num">06</span><h2>分红、资本配置与治理</h2></header>
+<p class="lead">拓维 2024、2025 年度都没有现金分红。2026 中期恢复派现，9 月 9 日登记，9 月 10 日除息并发放，每股税前 0.025 元，以 1,259,928,174 股为基数，共约 3,149.82 万元。按 12 月 8 日 35.56 元计算，近 12 个月税前股息率约 0.070%。<a class="ref" href="#src-fy24">[fy24]</a> <a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-dividend">[dividend]</a> <a class="ref" href="#src-market">[market]</a></p>
+<div class="scroll"><table><thead><tr><th>主体</th><th>利润归属</th><th>已实施现金分配</th><th>支付或除息日</th><th>按 12 月 8 日价格折算</th></tr></thead><tbody><tr class="self"><td>拓维信息 002261.SZ</td><td>2024、2025 全年</td><td>0</td><td>—</td><td>—</td></tr><tr class="self"><td>拓维信息 002261.SZ</td><td>2026 半年</td><td>0.025 元/股</td><td>2026-09-10</td><td>0.070%</td></tr><tr><td>神州数码 000034.SZ</td><td>2025 年度</td><td>转增前 0.073 元/股</td><td>2026-05-19</td><td>0.193%</td></tr><tr><td>浪潮信息 000977.SZ</td><td>2025 年度</td><td>0.040 元/股</td><td>2026-05-20</td><td>0.082%</td></tr><tr><td>中科曙光 603019.SH</td><td>2025 中期及末期</td><td>合计 0.450 元/股</td><td class="twrap">2026-02-05 及 06-01</td><td>0.544%</td></tr></tbody></table></div>
+<p class="note">同行仅列上表指定批次的股息率。神州数码每 10 股转增 4 股，按现有股数折算为每股 0.05214 元。2024、2025 支付年度同行的逐笔复算未完成。<a class="ref" href="#src-shenzhou-div">[shenzhou-div]</a> <a class="ref" href="#src-inspur-div">[inspur-div]</a> <a class="ref" href="#src-sugon-div">[sugon-div]</a> <a class="ref" href="#src-sugon-fy">[sugon-fy]</a></p>
+<p>2025 年末母公司未弥补亏损约 10.98 亿元。三季报称资本公积与盈余公积补亏推动合并未分配利润转正，影响的是权益项目构成。中期派现约为上半年归母的 45.5%，相当于当年截至三季度简化 FCF 的 12.5%。未来分红依赖可分配利润与实际资金安排。<a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-h126">[h126]</a> <a class="ref" href="#src-q326">[q326]</a> <a class="ref" href="#src-dividend">[dividend]</a></p>
+<h3 id="capital-1"><span class="h3-num">6.1</span>股权激励与治理</h3>
+<p>2026-11-30 上市的定向发行 179.60 万股已计入现价股本。首次授予期权 1,260 万份若全额新增，股数在当前基础上再增约 1.0%，模型取 12.7432 亿股。期权稀释为情景压力口径，现金行权对价值的影响未纳入。2026 Q3 末李新宇被冻结 133.14 万股，占其持股约 0.90%，占当期总股本约 0.11%，三季报该条目列为冻结。<a class="ref" href="#src-q326">[q326]</a> <a class="ref" href="#src-equity">[equity]</a> <a class="ref" href="#src-options">[options]</a></p>
+<p>2025 年审计意见为标准无保留。董事宋隽逸对年报和 2026 年一季报投弃权票。湖南证监局对董事职责代行导致的董事审议信息披露问题采取责令改正措施，公司随后披露免职、补选与整改。未来继续核查治理公告和经审计的业绩质量。<a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-q126">[q126]</a> <a class="ref" href="#src-regulator">[regulator]</a> <a class="ref" href="#src-rectify">[rectify]</a></p><p><a class="ref" href="#src-dividend">[dividend]</a> <a class="ref" href="#src-equity">[equity]</a> <a class="ref" href="#src-regulator">[regulator]</a> <a class="ref" href="#src-rectify">[rectify]</a></p>
+</section>
+<section id="valuation" class="sec">
+<header class="sec-head"><span class="sec-num">07</span><h2>盈利情景与反向估值</h2></header>
+<p class="lead">35.56 元对应市值 448.67 亿元、滚动 PE 约 770 倍、PB 约 17.2 倍。TTM 归母 0.5824 亿元，TTM 扣非 -0.3499 亿元，扣非 PE 记 NM。公司 12 月 3 日公告引用中证指数数据，12 月 2 日时股价 30.70 元，滚动 PE 604.64 倍，同口径软件和信息技术服务业 56.34 倍。按本报告股本和财报法复算 12 月 2 日约 665 倍，供应商对利润和股本的具体计算细节未查明。两个口径都指向极高的盈利要求。<a class="ref" href="#src-q326">[q326]</a> <a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-equity">[equity]</a> <a class="ref" href="#src-warn2">[warn2]</a> <a class="ref" href="#src-market">[market]</a></p>
+<h3 id="valuation-1"><span class="h3-num">7.1</span>2026—2028 年盈利与现金流假设</h3>
+<div class="scroll"><table><thead><tr><th>财年</th><th>营收/亿</th><th>归母/亿</th><th>归母净利率</th><th>经营现金流/亿</th><th>资本开支/亿</th><th>简化 FCF/亿</th></tr></thead><tbody><tr><td>2025 实际</td><td>31.71</td><td>0.64</td><td>2.01%</td><td>7.78</td><td>0.83</td><td>6.95</td></tr><tr><td>2026 基准</td><td>35.00</td><td>0.90</td><td>2.57%</td><td>2.50</td><td>0.50</td><td>2.00</td></tr><tr><td>2027 基准</td><td>43.00</td><td>1.50</td><td>3.49%</td><td>1.90</td><td>0.55</td><td>1.35</td></tr><tr><td>2028 基准</td><td>50.00</td><td>2.10</td><td>4.20%</td><td>2.65</td><td>0.65</td><td>2.00</td></tr></tbody></table></div>
+<p>采用本报告自建情景。公开市场没有取得同日、样本数明确的可靠一致预期。2026 基准收入意味着 Q4 约 10.78 亿元，接近 2025 Q4 的 10.93 亿；全年基准归母 0.90 亿元意味着 Q4 约亏 0.09 亿元，较上年同期亏 0.41 亿元改善。2027 年 43 亿收入的基准构成约为软件及服务 26 亿、智能计算 13 亿、其他 4 亿。利润包括假定的正常运营贡献，并对大额减值转回作低延续处理。利润率提升来自可复用软件、项目毛利和费用摊薄，订单、价格与验收尚缺少可验证的单量数据。</p>
+<h3 id="valuation-2"><span class="h3-num">7.2</span>以 2027 年利润计算情景值</h3>
+<div class="scroll"><table><thead><tr><th>情景</th><th>条件</th><th>2026 收入/亿</th><th>2026 归母/亿</th><th>2027 收入/亿</th><th>2027 净利率</th><th>2027 归母/亿</th><th>稀释 EPS/元</th><th>2027 FCF/亿</th><th>PE/倍</th><th>价值/元</th><th>较 35.56 元</th></tr></thead><tbody><tr><td>悲观</td><td>项目延期，软件毛利和回款承压</td><td>30</td><td>0.55</td><td>34</td><td>1.03%</td><td>0.35</td><td>0.027</td><td>0.35</td><td>25</td><td>0.69</td><td><span class="down">-98.07%</span></td></tr><tr><td>基准</td><td class="twrap">验收回归、产品毛利部分保留，软件温和改善</td><td>35</td><td>0.90</td><td>43</td><td>3.49%</td><td>1.50</td><td>0.118</td><td>1.35</td><td>45</td><td>5.30</td><td><span class="down">-85.10%</span></td></tr><tr><td>乐观</td><td class="twrap">国产算力连续大单交付且收现，AI 与鸿蒙开始贡献</td><td>40</td><td>1.25</td><td>56</td><td>6.25%</td><td>3.50</td><td>0.275</td><td>2.85</td><td>70</td><td>19.23</td><td><span class="down">-45.93%</span></td></tr></tbody></table></div>
+<p>悲观 25 倍接近同行盈利估值量级；基准 45 倍高于三家中位数，给予软件服务和国产算力改善溢价；乐观 70 倍高于 12 月 2 日公告引述的行业 56.34 倍，用于检验放量条件下高估值。借用同行倍数只是定价参考。三情景均不含分红回报，估值时点为未来 6–12 个月，未给情景加权概率。基准 5.30 元（-85.10%），乐观 19.23 元（-45.93%）。</p>
+<details class="databox"><summary>展开利润和倍数敏感性（每股人民币）</summary><div class="scroll"><table><thead><tr><th>2027 归母/亿</th><th>25倍</th><th>45倍</th><th>60倍</th><th>70倍</th><th>100倍</th></tr></thead><tbody><tr><td>0.35</td><td>0.69</td><td>1.24</td><td>1.65</td><td>1.92</td><td>2.75</td></tr><tr><td>1.50</td><td>2.94</td><td>5.30</td><td>7.06</td><td>8.24</td><td>11.77</td></tr><tr><td>3.50</td><td>6.87</td><td>12.36</td><td>16.48</td><td>19.23</td><td>27.47</td></tr><tr><td>6.50</td><td>12.75</td><td>22.95</td><td>30.60</td><td>35.71</td><td>51.01</td></tr><tr><td>10.00</td><td>19.62</td><td>35.31</td><td>47.08</td><td>54.93</td><td>78.47</td></tr></tbody></table></div></details>
+<h3 id="valuation-3"><span class="h3-num">7.3</span>反向估值与现金流交叉检验</h3>
+<div class="scroll"><table><thead><tr><th>给定 PE</th><th>现价隐含归母</th><th>相对 TTM 归母</th><th>若收入 43 亿元的净利率</th></tr></thead><tbody><tr><td>25 倍</td><td>17.95 亿</td><td>30.8 倍</td><td>41.7%</td></tr><tr><td>45 倍</td><td>9.97 亿</td><td>17.1 倍</td><td>23.2%</td></tr><tr><td>60 倍</td><td>7.48 亿</td><td>12.8 倍</td><td>17.4%</td></tr><tr><td>70 倍</td><td>6.41 亿</td><td>11.0 倍</td><td>14.9%</td></tr><tr><td>100 倍</td><td>4.49 亿</td><td>7.7 倍</td><td>10.4%</td></tr></tbody></table></div>
+<p>在 70 倍 PE 下，449 亿市值要求持续归母 6.41 亿，即便按乐观收入 56 亿，归母净利率也要约 11.4%。如果只给 45 倍，需要归母 9.97 亿。反过来，2027 基准归母 1.50 亿对应当前约 299 倍前瞻 PE。</p>
+<p>独立现金流检验采用权益现金流资本化。假设资本成本约 10%–12%、长期增长 3%，当前市值隐含下一年可分配权益现金流约 31.4–40.4 亿元。作为量级对照，基准 2027 简化 FCF 仅 1.35 亿。营运资金变化大、净举债和维持性开支未充分拆分，因此用反推门槛检验量级，不以合并简化 FCF 直接给每股目标。</p><p><a class="ref" href="#src-fy25">[fy25]</a> <a class="ref" href="#src-q326">[q326]</a> <a class="ref" href="#src-warn2">[warn2]</a> <a class="ref" href="#src-equity">[equity]</a></p>
+</section>
+<section id="watch" class="sec">
+<header class="sec-head"><span class="sec-num">08</span><h2>催化剂、风险与改判条件</h2></header>
+<p class="lead">未来 6–12 个月，暂缓买入。当前价格对持续盈利的要求远高于已披露扣非和乐观情景。单季度经营修复能提升对业务的判断，需要后续季度持续兑现才能改变对价格的判断。</p>
+<div class="scroll"><table><thead><tr><th>观察时点</th><th>需要验证的事实</th><th>对判断的影响</th></tr></thead><tbody><tr><td>2026 年报披露窗口</td><td class="twrap">分部收入与毛利、Q4 归母和扣非、智能计算交付、经营现金流和应收周转</td><td class="twrap">若上半年智能计算的较高毛利率随收入扩大仍可维持，提升盈利情景。</td></tr><tr><td>2027 年一季及半年报窗口</td><td class="twrap">至少连续两季度扣非与经营现金流同步改善；主要合同能核对验收、收入与回款</td><td class="twrap">若能支持高倍数下所需的约 6.4 亿可持续归母规模，重估现价。</td></tr><tr><td>新大额中标或产品落地</td><td class="twrap">核对合同金额、交付周期、实现收入的份额、毛利率及应收风险</td><td class="twrap">将公开可核的大单按交付年度进模型，减少对题材推断的依赖。</td></tr><tr><td>价格下行或交易热度下降</td><td class="twrap">基准情景按新披露重新计算；价格较经核实的价值至少低 20%</td><td class="twrap">只有盈利质量与价格同时具有支撑时再考虑买入。</td></tr><tr><td>项目延期或库存继续积压</td><td class="twrap">跟踪新增预付、库存、扣非、减值和现金净流入是否背离</td><td class="twrap">降低盈利和估值假设，关注原有仓位的风险敞口。</td></tr></tbody></table></div>
+<p>对已持有人，现价对新增盈利高度敏感。用回款、扣非和可复核的规模订单检查持仓依据。若仓位较大、主要依据是连板或题材扩散，优先管理单一标的仓位。对未持有人，等待业绩与价格满足同一估值条件。</p><p><a class="ref" href="#src-warn2">[warn2]</a> <a class="ref" href="#src-q326">[q326]</a> <a class="ref" href="#src-h126">[h126]</a></p>
+</section>
+<section id="sources" class="sec">
+<header class="sec-head"><span class="sec-num">09</span><h2>资料与口径</h2></header>
+<ul class="sources"><li id="src-market"><b>[market]</b> <a href="https://www.laocaifu.com/stock/002261/lishi/">老财富｜拓维信息历史日线，2026-11-06 至 2026-12-08；12 月 8 日收盘、盘中高低、成交额及换手率</a></li><li id="src-marketcheck"><b>[marketcheck]</b> <a href="https://cn.investing.com/equities/talkweb-info-sys-a-historical-data">英为财情｜拓维信息历史日线，交叉核对 2026-11-25 至 2026-12-07 未复权收盘；12 月 8 日的盘中快照另见下项</a></li><li id="src-intraday"><b>[intraday]</b> <a href="https://stockanalysis.com/quote/she/002261/history/">Stock Analysis / S&amp;P Global Market Intelligence｜拓维信息 12 月 8 日 14:45 盘中截面和此前日线</a></li><li id="src-shenzhou-price"><b>[shenzhou-price]</b> <a href="https://www.laocaifu.com/stock/000034/lishi/">老财富｜神州数码 000034.SZ 历史日线和 12 月 8 日收盘</a></li><li id="src-inspur-price"><b>[inspur-price]</b> <a href="https://www.laocaifu.com/stock/000977/lishi/">老财富｜浪潮信息 000977.SZ 历史日线和 12 月 8 日收盘</a></li><li id="src-sugon-price"><b>[sugon-price]</b> <a href="https://www.laocaifu.com/stock/603019/lishi/">老财富｜中科曙光 603019.SH 历史日线和 12 月 8 日收盘</a></li><li id="src-index"><b>[index]</b> <a href="https://cn.investing.com/indices/csi300-historical-data">英为财情｜沪深300价格指数日线，2026-11-09 至 2026-12-08</a></li><li id="src-indexstart"><b>[indexstart]</b> <a href="https://stock.cngold.org/c/2026-11-06/c10864098.html">金投网｜2026-11-06 沪深300收盘 4054.28 点</a></li><li id="src-indexcheck"><b>[indexcheck]</b> <a href="https://stocks.sina.cn/sh/?code=sh000300&amp;timer=0&amp;vt=1">新浪财经｜沪深300，2026-12-08 15:35:09 更新，4013.84 点</a></li><li id="src-calendar"><b>[calendar]</b> <a href="https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml">上海证券交易所｜2026 年部分节假日休市安排，2025-12-22</a></li><li id="src-warn1"><b>[warn1]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-12-01/1225696490.PDF">拓维信息｜股票交易异常波动公告（2026-057），2026-12-01，特别提示及核实结果</a></li><li id="src-warn2"><b>[warn2]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-12-03/1225704459.PDF">拓维信息｜股票交易异常波动公告（2026-058），2026-12-03，特别提示及核实结果</a></li><li id="src-event"><b>[event]</b> <a href="https://www.talkweb.com.cn/news-center/news/detail/2125571023004377089">拓维信息官网｜携开鸿智谷亮相 2026 开放原子开发者大会，产品与应用案例</a></li><li id="src-rally"><b>[rally]</b> <a href="https://www.eeo.com.cn/2026/1126/1104065.shtml">经济观察网｜拓维信息 11 月 26 日涨停及同期题材，2026-11-26</a></li><li id="src-fy24"><b>[fy24]</b> <a href="https://disc.static.szse.cn/download/disc/disk03/finalpage/2025-04-24/592bba81-70cc-43c7-bb02-c2b5e77c6d69.PDF">拓维信息｜2024 年年度报告全文，2025-04-25，第 2 节分季度财务指标、第 3 节主营业务、第 4 节分红</a></li><li id="src-fy25"><b>[fy25]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225218107.PDF">拓维信息｜2025 年年度报告全文，2026-04-28，第 8–10、16–20、75 页及合并利润表、现金流量表</a></li><li id="src-q325"><b>[q325]</b> <a href="https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-24/b54d377a-6984-4234-854c-115c3b47fba1.PDF">拓维信息｜2025 年第三季度报告，2025-10-24，第 2 页及合并资产负债表、利润表</a></li><li id="src-h125"><b>[h125]</b> <a href="https://static.cninfo.com.cn/finalpage/2025-08-26/1224565473.PDF">拓维信息｜2025 年半年度报告全文，2025-08-26，主要会计数据及合并利润表</a></li><li id="src-q126"><b>[q126]</b> <a href="https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-28/02552788-c3d1-4492-836c-aa69a696b0cd.PDF">拓维信息｜2026 年第一季度报告，2026-04-28，主要财务数据及合并利润表</a></li><li id="src-h126"><b>[h126]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-08-10/1225464000.PDF">拓维信息｜2026 年半年度报告全文，2026-08-10，第 8、14–16、24、52、126–128 页</a></li><li id="src-q326"><b>[q326]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-10-26/1225618507.PDF">拓维信息｜2026 年第三季度报告，2026-10-26，第 2–3 页及合并三表</a></li><li id="src-dividend"><b>[dividend]</b> <a href="https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-09-04/d11018ba-0ac5-45bc-bf8e-805e66f93a7a.PDF">拓维信息｜2026 年中期权益分派实施公告，2026-09-04，第 1–2 页</a></li><li id="src-equity"><b>[equity]</b> <a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12720978&amp;stockid=002261">拓维信息｜2026 年股权激励限制性股票首次授予登记完成公告，2026-11-25，第五至八节</a></li><li id="src-options"><b>[options]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-10-21/1225612660.PDF">拓维信息｜调整及首次授予股票期权与限制性股票公告，2026-10-21</a></li><li id="src-capital"><b>[capital]</b> <a href="https://stock.quote.stockstar.com/share/structure_002261.shtml">证券之星｜拓维信息历史股本及无限售流通股份，分时点口径</a></li><li id="src-quarter-prices"><b>[quarter-prices]</b> <a href="https://basic.10jqka.com.cn/002261/holder.html">同花顺｜拓维信息股东研究，各披露日期对应期末收盘；2026-09-30 另与爱股网日线核对</a></li><li id="src-regulator"><b>[regulator]</b> <a href="https://www.csrc.gov.cn/hunan/c104484/c7631469/content.shtml">湖南证监局｜对拓维信息责令改正、相关人员警示函，[2026]18 号</a></li><li id="src-rectify"><b>[rectify]</b> <a href="https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-06-22/cd2746ab-0f61-4af1-a24a-98556046f92d.PDF">拓维信息｜关于湖南证监局责令改正措施的整改报告公告，2026-06-22</a></li><li id="src-shenzhou"><b>[shenzhou]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-10-28/1225629281.PDF">神州数码｜2026 年三季报，2026-10-28，主要财务数据和合并报表</a></li><li id="src-shenzhou-fy"><b>[shenzhou-fy]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-03-31/1225058635.PDF">神州数码｜2025 年年报摘要，2026-03-31，分部及主要财务数据</a></li><li id="src-shenzhou-div"><b>[shenzhou-div]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-05-12/1225292672.PDF">神州数码｜2025 年度权益分派实施公告，2026-05-12，现金分红及转增股本</a></li><li id="src-inspur"><b>[inspur]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-10-29/1225637120.PDF">浪潮信息｜2026 年三季报，2026-10-29，主要财务数据和合并报表</a></li><li id="src-inspur-fy"><b>[inspur-fy]</b> <a href="https://vip.stock.finance.sina.com.cn/q/go.php/vFinanceAnalyze/kind/history/index.phtml?symbol=000977">新浪财经｜浪潮信息历期业绩报表及年报链接，2025 年全年和 2026 年各累计期间</a></li><li id="src-inspur-div"><b>[inspur-div]</b> <a href="https://www.lixinger.com/equity/company/detail/sz/000977/977/dividend-financing/dividend">理杏仁｜浪潮信息已实施年度分红，2026-05-20 除息</a></li><li id="src-sugon"><b>[sugon]</b> <a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12667108&amp;stockid=603019">中科曙光｜2026 年三季报，2026-10-28，主要财务数据和合并报表</a></li><li id="src-sugon-fy"><b>[sugon-fy]</b> <a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12090806&amp;stockid=603019">中科曙光｜2025 年年报全文，2026-04-15，年度主要财务数据</a></li><li id="src-sugon-div"><b>[sugon-div]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-05-26/1225329891.PDF">中科曙光｜2025 年度权益分派实施公告，2026-05-26，第 1–2 页</a></li><li id="src-sugon-cap"><b>[sugon-cap]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-09-17/1225568399.PDF">中科曙光｜2026-09-17 回购注销变更股本公告；三季报仍列 14.631 亿股，现价口径据 12 月行情资料使用约 14.623 亿股</a></li><li id="src-sugon-prev"><b>[sugon-prev]</b> <a href="https://datapc.eastmoney.com/emdatacenter/profit/report?code=603019&amp;color=w&amp;from=f10&amp;reporttype=1">东方财富｜中科曙光历期业绩，2025 三季归母 9.6611 亿元</a></li><li id="src-sz-fy24"><b>[sz-fy24]</b> <a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10829866&amp;stockid=000034">神州数码｜2024 年度报告摘要，2025-04-03，分季度利润</a></li><li id="src-sz-h126"><b>[sz-h126]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-08-29/1225531857.PDF">神州数码｜2026 半年报，2026-08-29，主要财务数据</a></li><li id="src-sz-q126"><b>[sz-q126]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-04-28/1225199835.PDF">神州数码｜2026 一季报，2026-04-28，主要财务数据</a></li><li id="src-inspur-fy24"><b>[inspur-fy24]</b> <a href="https://static.cninfo.com.cn/finalpage/2025-03-29/1222950880.PDF#page=8">浪潮信息｜2024 年年报全文，2025-03-29，第 8 页分季度财务指标</a></li><li id="src-inspur-fy25"><b>[inspur-fy25]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-04-11/1225096638.PDF#page=8">浪潮信息｜2025 年年报全文，2026-04-11，第 8 页分季度财务指标</a></li><li id="src-sugon-fy24"><b>[sugon-fy24]</b> <a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10769777&amp;stockid=603019">中科曙光｜2024 年度报告摘要，2025-03-05，分季度财务指标</a></li><li id="src-sugon-h126"><b>[sugon-h126]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-08-26/1225507620.PDF">中科曙光｜2026 半年报摘要，2026-08-26，主要财务数据</a></li><li id="src-sugon-q126"><b>[sugon-q126]</b> <a href="https://static.cninfo.com.cn/finalpage/2026-04-08/1225082342.PDF">中科曙光｜2026 一季度业绩快报，2026-04-08，归母净利润</a></li></ul>
+</section>
+    <footer>拓维信息 · 002261.SZ · codex 生成于 2026-12-08 · 信息截至 2026-12-08</footer>
+  </article>
+</div>
+
+<button class="top" id="toTop" aria-label="回到顶部"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+for (const element of document.querySelectorAll(".legend [data-index]")) {
+  const button = document.createElement("button");
+  const group = element.closest("figure").querySelector('g[data-series="' + element.dataset.index + '"]');
+  button.type = "button";
+  button.setAttribute("aria-pressed", "true");
+  button.append(...element.childNodes);
+  button.addEventListener("click", () => {
+    const visible = button.getAttribute("aria-pressed") === "true";
+    button.setAttribute("aria-pressed", String(!visible));
+    group.toggleAttribute("hidden", visible);
+  });
+  element.replaceWith(button);
+}
+</script>
+<script>
+(function(){
+  var root=document.documentElement, KEY="equity-report-theme";
+  var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
+  var q=(location.search.match(/[?&]theme=(dark|light)/)||[])[1];
+  if(q){saved=q;}
+  if(saved==="dark"||saved==="light"){root.setAttribute("data-theme",saved);}
+  function sync(){
+    var d=root.getAttribute("data-theme")==="dark";
+    document.getElementById("themeTxt").textContent=d?"浅色":"深色";
+    document.getElementById("themeIcon").innerHTML=d
+      ? '<path d="M20 14.5A8 8 0 0 1 9.5 4a7.5 7.5 0 1 0 10.5 10.5z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>';
+  }
+  sync();
+  document.getElementById("themeBtn").addEventListener("click",function(){
+    var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+    sync();
+  });
+
+  var toc=document.getElementById("toc"), tocBtn=document.getElementById("tocBtn");
+  function closeToc(){toc.classList.remove("open");tocBtn.setAttribute("aria-expanded","false");}
+  tocBtn.addEventListener("click",function(){
+    var open=toc.classList.toggle("open");
+    tocBtn.setAttribute("aria-expanded",String(open));
+  });
+  toc.addEventListener("click",function(e){ if(e.target.closest("a")&&window.innerWidth<=1080) closeToc(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeToc(); });
+
+  var links=[].slice.call(toc.querySelectorAll("a"));
+  var map={}; links.forEach(function(a){ map[a.getAttribute("href").slice(1)]=a; });
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1));}).filter(Boolean);
+  var current=null;
+  function setOn(id){
+    if(id===current) return; current=id;
+    links.forEach(function(a){a.classList.remove("on");});
+    var a=map[id]; if(!a) return;
+    a.classList.add("on");
+    if(a.classList.contains("toc-l2")){
+      var p=a.previousElementSibling;
+      while(p&&!p.classList.contains("toc-l1")) p=p.previousElementSibling;
+      if(p) p.classList.add("on");
+    }
+    var box=toc.getBoundingClientRect(), r=a.getBoundingClientRect();
+    if(r.top<box.top+8||r.bottom>box.bottom-8) a.scrollIntoView({block:"nearest"});
+  }
+  var ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var doc=document.documentElement;
+      var h=doc.scrollHeight-doc.clientHeight;
+      document.getElementById("progress").style.width=(h>0?(doc.scrollTop/h*100):0)+"%";
+      document.getElementById("toTop").classList.toggle("show",doc.scrollTop>600);
+      var line=window.innerHeight*0.28, pick=targets[0];
+      for(var i=0;i<targets.length;i++){
+        if(targets[i].getBoundingClientRect().top<=line) pick=targets[i]; else break;
+      }
+      if(window.innerHeight+doc.scrollTop>=doc.scrollHeight-4) pick=targets[targets.length-1];
+      if(pick) setOn(pick.id);
+    });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll);
+  onScroll();
+  document.getElementById("toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+})();
+</script>
+</body>
+</html>
