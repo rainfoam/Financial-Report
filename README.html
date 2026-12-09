@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A 股财报拆解与个股深度研究报告索引：按标的聚合，支持同标的跨平台对照">
+<title>财报与个股研究文档库 · 索引</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f6f9;--paper:#fff;--sunk:#f7f9fc;--panel:#fff;
+  --ink:#111827;--soft:#3b4656;--muted:#6b7787;--faint:#95a1b2;
+  --line:#e4e8ef;--line-2:#d3d9e3;
+  --accent:#1d4ed8;--accent-wash:#eef3ff;--accent-line:#c7d6fb;
+  --up:#d92d3a;--up-wash:#fdeeee;
+  --down:#0b8a5f;--down-wash:#e9f7f1;
+  --amber:#a9680d;--amber-wash:#fdf5e7;
+  --violet:#6d28d9;--violet-wash:#f3eeff;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.10);
+  --shadow-lg:0 2px 4px rgba(16,24,40,.05),0 18px 40px -18px rgba(16,24,40,.18);
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --nav-h:54px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a0e15;--paper:#111722;--sunk:#0e141e;--panel:#131a26;
+  --ink:#eef2f8;--soft:#b6c2d2;--muted:#8b99ad;--faint:#6c7a8e;
+  --line:#222b39;--line-2:#2f3a4b;
+  --accent:#7aa8ff;--accent-wash:#15213a;--accent-line:#2b3d63;
+  --up:#f2636b;--up-wash:#2a171b;
+  --down:#35c596;--down-wash:#10251f;
+  --amber:#e8a94b;--amber-wash:#271f13;
+  --violet:#a78bfa;--violet-wash:#1d1730;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 22px 48px -20px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 var(--sans);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent-wash);color:var(--accent)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.topbar{position:sticky;top:0;z-index:50;height:var(--nav-h);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:auto;height:100%;padding:0 24px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:baseline;gap:9px;min-width:0}
+.brand b{font:650 14.5px/1 var(--sans);white-space:nowrap}
+.brand span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+.tbtn{appearance:none;border:1px solid var(--line-2);background:var(--paper);color:var(--soft);
+  border-radius:9px;height:32px;padding:0 11px;font:500 12.5px/1 var(--sans);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,color .15s}
+.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+.tbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+main{max-width:1240px;margin:auto;padding:34px 24px 90px}
+
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  padding:34px clamp(20px,3vw,38px) 30px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--violet) 52%,var(--amber))}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--line-2)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.09em;padding:3px 9px;border-radius:6px;
+  background:var(--ink);color:var(--paper)}
+h1{margin:0;font:700 clamp(1.85rem,3.2vw,2.5rem)/1.2 var(--serif);letter-spacing:-.01em}
+.lead{margin:13px 0 0;font-size:15px;line-height:1.85;color:var(--soft);max-width:74ch}
+.lead b{color:var(--ink);font-weight:650}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:24px 0 0}
+.stat{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--sunk)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.stat .v{font:700 1.5rem/1.25 var(--sans);letter-spacing:-.01em;margin-top:2px}
+.stat .v small{font:500 .55em/1 var(--sans);color:var(--muted);margin-left:3px}
+.stat.hl{background:var(--accent-wash);border-color:var(--accent-line)}
+.stat.hl .v{color:var(--accent)}
+
+section{margin-top:44px}
+h2{display:flex;align-items:center;gap:11px;margin:0 0 8px;font:700 1.24rem/1.4 var(--sans);letter-spacing:-.01em}
+.sec-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:23px;
+  padding:0 8px;border-radius:7px;background:var(--accent);color:#fff;font:700 11.5px/1 var(--sans);letter-spacing:.06em}
+[data-theme="dark"] .sec-n{color:#0b1220}
+.note{margin:0 0 16px;font-size:13px;line-height:1.75;color:var(--muted);max-width:none}
+
+/* ---------- 主表 ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper);
+  box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+table.idx{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:1040px}
+table.idx thead th{background:var(--sunk);color:var(--muted);font:650 11px/1.4 var(--sans);
+  letter-spacing:.07em;text-align:left;padding:11px 13px;white-space:nowrap;
+  border-bottom:1px solid var(--line-2);position:sticky;top:0;z-index:3}
+table.idx thead th.tk-h{left:0;z-index:5;box-shadow:1px 0 0 var(--line-2)}
+table.idx tbody td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+table.idx tbody tr:last-child td{border-bottom:none}
+table.idx tbody tr.sep td{border-top:1px solid var(--line-2)}
+table.idx tbody tr.cont td{border-top:1px dashed var(--line)}
+table.idx td.tk{position:sticky;left:0;z-index:2;background:var(--paper);
+  box-shadow:1px 0 0 var(--line);min-width:132px;border-right:1px solid transparent}
+table.idx tr.sep td.tk,table.idx tr.cont td.tk{background:var(--paper)}
+.tk-n{font:650 14px/1.4 var(--sans);color:var(--ink);white-space:nowrap}
+.tk-c{font:500 11.5px/1.6 var(--mono);color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+.rc{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:5px;
+  font:700 10px/1.5 var(--sans);color:var(--violet);background:var(--violet-wash);
+  border:1px solid color-mix(in srgb,var(--violet) 25%,transparent);vertical-align:1px}
+.src{white-space:nowrap}
+.plat{display:inline-block;font:700 10.5px/1.5 var(--sans);letter-spacing:.03em;
+  padding:2px 7px;border-radius:5px;vertical-align:1px}
+.plat-dsh{color:var(--accent);background:var(--accent-wash);border:1px solid var(--accent-line)}
+.plat-codex{color:var(--violet);background:var(--violet-wash);border:1px solid color-mix(in srgb,var(--violet) 28%,transparent)}
+.dt{display:inline-block;margin-left:8px;font:500 12px/1.5 var(--mono);color:var(--muted)}
+.num{font:650 14px/1.5 var(--mono);color:var(--ink);white-space:nowrap}
+.badge{display:inline-block;font:700 12px/1.5 var(--sans);padding:3px 10px;border-radius:7px;white-space:nowrap}
+.b-buy{color:#166534;background:#ecfdf3}
+.b-wait{color:#854d0e;background:#fff8d6}
+.b-avoid{color:#b91c1c;background:#fef2f2}
+[data-theme="dark"] .b-buy{color:#86efac;background:#102b20}
+[data-theme="dark"] .b-wait{color:#fde047;background:#302810}
+[data-theme="dark"] .b-avoid{color:#fca5a5;background:#321b20}
+.val{font:650 14px/1.5 var(--mono);white-space:nowrap}
+.chg{display:inline-block;font:600 12px/1.6 var(--mono);padding:0 5px;border-radius:4px}
+.chg.pos{color:var(--up);background:var(--up-wash)}
+.chg.neg{color:var(--down);background:var(--down-wash)}
+.scen{font:500 13px/1.6 var(--mono);white-space:nowrap}
+.sub{font:500 11.5px/1.7 var(--sans);color:var(--muted);font-family:var(--mono)}
+.est{white-space:nowrap}
+.est .sub{font-family:var(--mono)}
+.file{white-space:nowrap}
+.file a{display:inline-block;font:650 12.5px/1.6 var(--sans);padding:4px 10px;border-radius:8px;
+  border:1px solid var(--accent-line);background:var(--accent-wash);transition:background .15s,color .15s}
+.file a:hover{background:var(--accent);color:#fff;text-decoration:none}
+[data-theme="dark"] .file a:hover{color:#0b1220}
+
+/* ---------- 对照 ---------- */
+.cmp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp-card{border:1px solid var(--line);border-radius:16px;background:var(--paper);
+  box-shadow:var(--shadow);overflow:hidden}
+table.cmp-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+table.cmp-tbl thead th{background:var(--sunk);color:var(--soft);font:650 11.5px/1.4 var(--sans);
+  text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+table.cmp-tbl thead th:first-child{color:var(--muted);font-size:11px;letter-spacing:.07em}
+table.cmp-tbl tbody th{width:1%;white-space:nowrap;font:600 12px/1.6 var(--sans);color:var(--muted);
+  text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--sunk);vertical-align:top}
+table.cmp-tbl tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+table.cmp-tbl tbody tr:last-child th,table.cmp-tbl tbody tr:last-child td{border-bottom:none}
+table.cmp-tbl td.dim{color:var(--faint)}
+table.cmp-tbl .mono{font-family:var(--mono);font-weight:650}
+.diff{display:flex;flex-direction:column;gap:12px}
+.dcard{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:16px 18px;box-shadow:var(--shadow)}
+.dcard h3{margin:0 0 9px;font:700 12.5px/1.4 var(--sans);letter-spacing:.05em;display:flex;align-items:center;gap:7px}
+.dcard h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--accent)}
+.dcard.warn h3::before{background:var(--amber)}
+.dcard ul{margin:0;padding-left:17px;display:grid;gap:6px}
+.dcard li{font-size:13px;line-height:1.7;color:var(--soft)}
+.dcard li b{color:var(--ink);font-weight:650}
+
+/* ---------- 目录树 ---------- */
+details.tree{border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
+details.tree summary{cursor:pointer;padding:14px 18px;font:650 13.5px/1.5 var(--sans);color:var(--soft);
+  list-style:none;display:flex;align-items:center;gap:9px;user-select:none}
+details.tree summary::-webkit-details-marker{display:none}
+details.tree summary::before{content:"▸";color:var(--accent);font-size:12px;transition:transform .18s}
+details.tree[open] summary::before{transform:rotate(90deg)}
+details.tree summary:hover{background:var(--sunk)}
+details.tree .tree-body{padding:4px 18px 18px;border-top:1px solid var(--line)}
+details.tree pre{margin:14px 0 0;font:12.5px/1.85 var(--mono);color:var(--soft);
+  overflow-x:auto;white-space:pre;tab-size:2}
+details.tree pre b{color:var(--ink);font-weight:650}
+details.tree pre i{color:var(--faint);font-style:normal}
+
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:12.5px;line-height:1.85;color:var(--muted)}
+footer b{color:var(--soft);font-weight:650}
+.swipe{display:none;margin:10px 2px 0;font-size:12px;color:var(--faint)}
+@media(max-width:760px){
+  main{padding:22px 14px 70px}
+  .hero{padding:24px 18px;border-radius:16px}
+  .sp{display:none}
+  .brand span{display:none}
+  .swipe{display:block}
+  section{margin-top:34px}
+}
+@media print{
+  .topbar,.tbtn,.swipe{display:none}
+  body{background:#fff}
+  .hero,.tbl-wrap,.cmp-card,.dcard,details.tree{box-shadow:none}
+  details.tree{page-break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="in">
+    <div class="brand"><b>Financial-Report</b><span>财报与个股研究文档库</span></div>
+    <div class="sp"></div>
+    <button class="tbtn" id="theme" type="button" aria-label="切换深浅主题">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <span id="theme-label">深色</span>
+    </button>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <div class="eyebrow"><span class="tag">PRIVATE REPO</span><span>归档 · 财报拆解 / 个股深度研究</span><span class="dot"></span><span>最近更新 2026-12-09</span></div>
+    <h1>财报与个股研究文档库</h1>
+    <p class="lead">私有仓库，归档 A 股上市公司的<b>财报拆解</b>与<b>个股深度研究</b>报告。报告均为单文件 HTML（样式与脚本内联、无外部依赖），下载后双击即可离线阅读。下表按标的聚合，<b>同一标的不同平台或不同日期的报告并列在同一行组内</b>，便于横向比较。</p>
+    <div class="stats">
+      <div class="stat"><div class="k">标的</div><div class="v">10</div></div>
+      <div class="stat"><div class="k">报告</div><div class="v">11</div></div>
+      <div class="stat"><div class="k">买入</div><div class="v">1</div></div>
+      <div class="stat"><div class="k">暂缓买入</div><div class="v">8</div></div>
+      <div class="stat"><div class="k">回避</div><div class="v">2</div></div>
+      <div class="stat hl"><div class="k">覆盖平台</div><div class="v">2<small>dsh / codex</small></div></div>
+    </div>
+  </header>
+
+  <section id="index">
+    <h2><span class="sec-n">索引</span>个股与报告总览</h2>
+    <p class="note">价格均为报告基准日收盘价；「基准价值」下的百分比为相对当日收盘价的估值空间（上行为正、下行为负）。同一标的有多份报告时，报告文件列逐份列出，结论可直接上下对照。</p>
+    <div class="tbl-wrap">
+      <table class="idx">
+        <thead>
+          <tr>
+            <th class="tk-h">标的</th>
+            <th>来源 / 报告日</th>
+            <th>收盘价</th>
+            <th>建议</th>
+            <th>基准价值</th>
+            <th>情景区间</th>
+            <th>估值 / 市值</th>
+            <th>报告文件</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr><td class="tk" rowspan="1"><div class="tk-n">长电科技</div><div class="tk-c">600584.SH</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-04</span></td><td class="num">58.50</td><td><span class="badge b-wait">暂缓买入</span></td><td class="val">52.00<br><span class="chg neg">−11%</span></td><td class="scen">29 – 76<br><span class="sub">概率加权 52.0</span></td><td class="est">PE(TTM) 47.0×<br><span class="sub">2027E 35.8× · PB 3.54×</span><br><span class="sub">市值 1,046.8 亿</span></td><td class="file"><a href="长电科技/长电科技-600584.SH-深度分析-dsh-20261204/长电科技-600584.SH-深度分析-dsh-20261204.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="sep"><td class="tk" rowspan="1"><div class="tk-n">多氟多</div><div class="tk-c">002407.SZ</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-05</span></td><td class="num">21.37</td><td><span class="badge b-wait">暂缓买入</span></td><td class="val">13.00<br><span class="chg neg">−39.2%</span></td><td class="scen">9.5 – 19.5<br><span class="sub">概率加权 13.6</span></td><td class="est">PE(TTM) 35.0×<br><span class="sub">2026E 41.0× · PB 2.90×</span><br><span class="sub">市值 254.4 亿</span></td><td class="file"><a href="多氟多/多氟多-002407.SZ-深度分析-dsh-20261205/多氟多-002407.SZ-深度分析-dsh-20261205.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="sep"><td class="tk" rowspan="1"><div class="tk-n">天赐材料</div><div class="tk-c">002709.SZ</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-05</span></td><td class="num">23.87</td><td><span class="badge b-wait">暂缓买入</span></td><td class="val">26.00<br><span class="chg pos">+8.9%</span></td><td class="scen">15.4 – 40.7<br><span class="sub">概率加权 27.0</span></td><td class="est">PE(TTM) 10.0×<br><span class="sub">2027E 12.9× · PB 2.31×</span><br><span class="sub">市值 486.6 亿</span></td><td class="file"><a href="天赐材料/天赐材料-002709.SZ-深度分析-dsh-20261205/天赐材料-002709.SZ-深度分析-dsh-20261205.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="sep"><td class="tk" rowspan="1"><div class="tk-n">杭电股份</div><div class="tk-c">603618.SH</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-07</span></td><td class="num">22.10</td><td><span class="badge b-wait">暂缓买入</span></td><td class="val">19.00<br><span class="chg neg">−14%</span></td><td class="scen">11 – 26<br><span class="sub">概率加权 18.5</span></td><td class="est">PE(TTM) 25.7×<br><span class="sub">2027E 15.1× · PB 4.59×</span><br><span class="sub">市值 152.8 亿</span></td><td class="file"><a href="杭电股份/杭电股份-603618.SH-深度分析-dsh-20261207/杭电股份-603618.SH-深度分析-dsh-20261207.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="sep"><td class="tk" rowspan="1"><div class="tk-n">三花智控</div><div class="tk-c">002050.SZ</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-07</span></td><td class="num">32.43</td><td><span class="badge b-wait">暂缓买入</span></td><td class="val">28.70<br><span class="chg neg">−11.5%</span></td><td class="scen">19.0 – 39.5<br><span class="sub">概率加权 29.0</span></td><td class="est">PE(TTM) 35.1×<br><span class="sub">2027E 29.3× · PB 4.16×</span><br><span class="sub">市值 1,364.7 亿</span></td><td class="file"><a href="三花智控/三花智控-002050.SZ-深度分析-dsh-20261207/三花智控-002050.SZ-深度分析-dsh-20261207.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="sep"><td class="tk" rowspan="1"><div class="tk-n">沪电股份</div><div class="tk-c">002463.SZ</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-07</span></td><td class="num">77.98</td><td><span class="badge b-buy">买入</span></td><td class="val">99.80<br><span class="chg pos">+28%</span></td><td class="scen">52.3 – 152.0<br><span class="sub">概率加权 101.0</span></td><td class="est">PE(TTM) 22.4×<br><span class="sub">2027E 15.2× · PB 7.32×</span><br><span class="sub">市值 1,508 亿</span></td><td class="file"><a href="沪电股份/沪电股份-002463.SZ-深度分析-dsh-20261207/沪电股份-002463.SZ-深度分析-dsh-20261207.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="sep"><td class="tk" rowspan="1"><div class="tk-n">兴森科技</div><div class="tk-c">002436.SZ</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-07</span></td><td class="num">30.06</td><td><span class="badge b-wait">暂缓买入</span></td><td class="val">22.20<br><span class="chg neg">−26%</span></td><td class="scen">9.7 – 36.5<br><span class="sub">概率加权 22.7</span></td><td class="est">PE(TTM) 115.5×<br><span class="sub">2026E 64× · PB 9.15×</span><br><span class="sub">市值 510.9 亿</span></td><td class="file"><a href="兴森科技/兴森科技-002436.SZ-深度分析-dsh-20261207/兴森科技-002436.SZ-深度分析-dsh-20261207.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="sep"><td class="tk" rowspan="1"><div class="tk-n">高新发展</div><div class="tk-c">000628.SZ</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-07</span></td><td class="num">53.14</td><td><span class="badge b-avoid">回避</span></td><td class="val">22.00<br><span class="chg neg">−59%</span></td><td class="scen">12 – 80<br><span class="sub">概率加权 27.7</span></td><td class="est">PE(TTM) 124.8×<br><span class="sub">2027E 149.7× · PB 8.13×</span><br><span class="sub">市值 187.2 亿</span></td><td class="file"><a href="高新发展/高新发展-000628.SZ-深度分析-dsh-20261207/高新发展-000628.SZ-深度分析-dsh-20261207.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="sep"><td class="tk multi" rowspan="2"><div class="tk-n">拓维信息</div><div class="tk-c">002261.SZ<span class="rc">2 份</span></div></td><td class="src"><span class="plat plat-codex">codex</span><span class="dt">12-08</span></td><td class="num">35.56</td><td><span class="badge b-wait">暂缓买入</span></td><td class="val">5.30<br><span class="chg neg">−85.1%</span></td><td class="scen">0.69 – 19.23<br><span class="sub">未做加权</span></td><td class="est">情景 PE 25 / 45 / 70×<br><span class="sub">TTM 约 770× · PB 17.2×</span><br><span class="sub">市值 448.7 亿</span></td><td class="file"><a href="拓维信息/拓维信息-002261.SZ-深度分析-codex-20261208/拓维信息-002261.SZ-深度分析-codex-20261208.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+<tr class="cont"><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-08</span></td><td class="num">35.56</td><td><span class="badge b-avoid">回避</span></td><td class="val">10.50<br><span class="chg neg">−70.5%</span></td><td class="scen">7.1 – 18.0<br><span class="sub">概率加权 11.4</span></td><td class="est">PE(TTM) 770.4×<br><span class="sub">2027E 147× · PB 17.19×</span><br><span class="sub">市值 448.7 亿</span></td><td class="file"><a href="拓维信息/拓维信息-002261.SZ-深度分析-dsh-20261208/拓维信息-002261.SZ-深度分析-dsh-20261208.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+        <tr class="sep"><td class="tk" rowspan="1"><div class="tk-n">新坐标</div><div class="tk-c">603040.SH</div></td><td class="src"><span class="plat plat-dsh">dsh</span><span class="dt">12-09</span></td><td class="num">43.80</td><td><span class="badge b-wait">暂缓买入</span></td><td class="val">32.00<br><span class="chg neg">−27%</span></td><td class="scen">19.2 – 49.1<br><span class="sub">概率加权 33.0</span></td><td class="est">PE(TTM) 37.5×<br><span class="sub">2027E 35.7× · PB 5.46×</span><br><span class="sub">市值 86.4 亿</span></td><td class="file"><a href="新坐标/新坐标-603040.SH-深度分析-dsh-20261209/新坐标-603040.SH-深度分析-dsh-20261209.html">打开 <span aria-hidden="true">↗</span></a></td></tr>
+</tbody>
+      </table>
+    </div>
+    <p class="swipe">← 左右滑动查看完整表格 →</p>
+  </section>
+
+  <section id="compare">
+    <h2><span class="sec-n">对照</span>同标的跨平台比较 · 拓维信息（002261.SZ）</h2>
+    <p class="note">同一标的、同一基准日（2026-12-08）、由两个平台分别生成。两份报告对现价的分歧集中在基准价值与结论强度，其余市场数据高度一致。</p>
+    <div class="cmp">
+      <div class="cmp-card">
+        <table class="cmp-tbl">
+          <thead>
+            <tr><th>项目</th><th><span class="plat plat-codex">codex</span> 12-08</th><th><span class="plat plat-dsh">dsh</span> 12-08</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>结论</th><td><span class="badge b-wait">暂缓买入</span></td><td><span class="badge b-avoid">回避</span></td></tr>
+            <tr><th>基准每股价值</th><td><span class="mono">5.30 元</span> <span class="chg neg">−85.1%</span></td><td><span class="mono">10.50 元</span> <span class="chg neg">−70.5%</span></td></tr>
+            <tr><th>情景区间</th><td class="mono">0.69 – 19.23 元</td><td class="mono">7.1 – 18.0 元</td></tr>
+            <tr><th>概率加权</th><td class="dim">未给出</td><td class="mono">11.4 元</td></tr>
+            <tr><th>PE 口径</th><td>情景 25 / 45 / 70×<br><span class="sub">TTM 约 770×</span></td><td><span class="mono">TTM 770.4×</span><br><span class="sub">2027E 147×</span></td></tr>
+            <tr><th>PB / 市值</th><td class="mono">17.2× · 448.7 亿</td><td class="mono">17.19× · 448.7 亿</td></tr>
+            <tr><th>报告文件</th><td><a href="拓维信息/拓维信息-002261.SZ-深度分析-codex-20261208/拓维信息-002261.SZ-深度分析-codex-20261208.html">打开 ↗</a></td><td><a href="拓维信息/拓维信息-002261.SZ-深度分析-dsh-20261208/拓维信息-002261.SZ-深度分析-dsh-20261208.html">打开 ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="diff">
+        <div class="dcard">
+          <h3>一致项</h3>
+          <ul>
+            <li>基准日收盘价 <b>35.56 元</b>、总市值 <b>448.7 亿元</b></li>
+            <li>TTM 市盈率约 <b>770 倍</b>、PB 约 <b>17.2 倍</b></li>
+            <li>均认为现价缺乏可持续盈利支撑，乐观情景亦低于现价</li>
+          </ul>
+        </div>
+        <div class="dcard warn">
+          <h3>分歧项</h3>
+          <ul>
+            <li>结论强度不同：codex 为<b>暂缓买入</b>，dsh 为<b>回避</b></li>
+            <li>基准价值相差约 <b>2 倍</b>（5.30 元 vs 10.50 元）</li>
+            <li>codex 仅列三情景、<b>未做概率加权</b>；dsh 加权 11.4 元</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tree">
+    <h2><span class="sec-n">目录</span>仓库结构</h2>
+    <p class="note">每只股票一个文件夹；同一标的的多份报告各自独立成子目录，目录名内含平台与日期，便于按时间或来源检索。</p>
+    <details class="tree">
+      <summary>展开目录树（10 个标的 / 11 份报告）</summary>
+      <div class="tree-body">
+<pre>Financial-Report/
+├── <b>README.html</b>            <i>← 当前索引页</i>
+├── README.md                 <i>（入口说明）</i>
+├── .gitignore
+├── 长电科技/
+│   └── 长电科技-600584.SH-深度分析-dsh-20261204/
+│       └── 长电科技-600584.SH-深度分析-dsh-20261204.html
+├── 多氟多/
+│   └── 多氟多-002407.SZ-深度分析-dsh-20261205/
+│       └── 多氟多-002407.SZ-深度分析-dsh-20261205.html
+├── 天赐材料/
+│   └── 天赐材料-002709.SZ-深度分析-dsh-20261205/
+│       └── 天赐材料-002709.SZ-深度分析-dsh-20261205.html
+├── 杭电股份/
+│   └── 杭电股份-603618.SH-深度分析-dsh-20261207/
+│       └── 杭电股份-603618.SH-深度分析-dsh-20261207.html
+├── 三花智控/
+│   └── 三花智控-002050.SZ-深度分析-dsh-20261207/
+│       └── 三花智控-002050.SZ-深度分析-dsh-20261207.html
+├── 沪电股份/
+│   └── 沪电股份-002463.SZ-深度分析-dsh-20261207/
+│       └── 沪电股份-002463.SZ-深度分析-dsh-20261207.html
+├── 兴森科技/
+│   └── 兴森科技-002436.SZ-深度分析-dsh-20261207/
+│       └── 兴森科技-002436.SZ-深度分析-dsh-20261207.html
+├── 高新发展/
+│   └── 高新发展-000628.SZ-深度分析-dsh-20261207/
+│       └── 高新发展-000628.SZ-深度分析-dsh-20261207.html
+├── 拓维信息/
+│   ├── 拓维信息-002261.SZ-深度分析-codex-20261208/
+│   │   └── 拓维信息-002261.SZ-深度分析-codex-20261208.html
+│   └── 拓维信息-002261.SZ-深度分析-dsh-20261208/
+│       └── 拓维信息-002261.SZ-深度分析-dsh-20261208.html
+└── 新坐标/
+    └── 新坐标-603040.SH-深度分析-dsh-20261209/
+        └── 新坐标-603040.SH-深度分析-dsh-20261209.html</pre>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <b>免责声明</b>　本仓库内容为个人研究记录与学习存档，所载数据来自公开资料，价格与结论均以报告基准日为准，<b>不构成任何投资建议</b>。据此操作，风险自负。
+  </footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme'), lab=document.getElementById('theme-label');
+  var saved=null;
+  try{saved=localStorage.getItem('fr-theme');}catch(e){}
+  function apply(t){root.setAttribute('data-theme',t); if(lab) lab.textContent = t==='dark' ? '浅色' : '深色';}
+  apply(saved==='dark'?'dark':'light');
+  if(btn){btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    apply(next);
+    try{localStorage.setItem('fr-theme',next);}catch(e){}
+  });}
+})();
+</script>
+
+</body>
+</html>
